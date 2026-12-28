@@ -1,0 +1,40 @@
+# agy-skills
+
+Kho lưu trữ các **Skill cá nhân** dùng chung cho Antigravity (`agy` CLI / IDE) và các AI coding agent trên Ubuntu Server / Linux / macOS.
+
+## Danh sách Skill hiện có
+
+| Skill | Mô tả |
+| :--- | :--- |
+| `Index-temp1.html` | Giao diện **Apple Liquid Glass (Apple Light Glass mặc định + Dark Glass toggle)** kèm **Floating Glass Left Sidebar** (thu gọn capsule `72px`, viên thuốc kính trượt, tìm nhanh `⌘K`, cây lọc danh mục & mobile bottom nav). |
+
+---
+
+## Cài đặt trên Ubuntu Server (chỉ làm 1 lần)
+
+```bash
+# 1. Clone repo về máy ảo Ubuntu (dùng HTTPS hoặc SSH)
+git clone https://github.com/vinhbc365/agy-skills.git ~/agy-skills
+
+# 2. Chạy script gắn symlink vào ~/.gemini/config/skills/
+chmod +x ~/agy-skills/install.sh
+~/agy-skills/install.sh
+```
+
+> **Lưu ý với repo Private:**
+> - Nếu clone bằng HTTPS, bạn có thể đăng nhập sẵn bằng GitHub CLI (`gh auth login`) hoặc dùng Personal Access Token (PAT).
+> - Hoặc dùng SSH key (`git clone git@github.com:vinhbc365/agy-skills.git ~/agy-skills`).
+
+## Cập nhật sau này
+
+Mỗi khi có chỉnh sửa hoặc thêm skill mới trên GitHub, trên Ubuntu Server chỉ cần chạy:
+
+```bash
+cd ~/agy-skills && git pull && ./install.sh
+```
+
+## Cách sử dụng trong Conversation
+
+Mở bất kỳ conversation mới nào trên Ubuntu Server và nhắn:
+
+> *"Áp dụng skill Index-temp1.html cho giao diện dự án này."*
