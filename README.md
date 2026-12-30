@@ -2,11 +2,13 @@
 
 Kho lưu trữ các **Skill cá nhân** dùng chung cho Antigravity (`agy` CLI / IDE) và các AI coding agent trên Ubuntu Server / Linux / macOS.
 
+Cấu trúc thư mục thống nhất với kho Drive `antigravity/agy/skills/`.
+
 ## Danh sách Skill hiện có
 
-| Skill | Mô tả |
-| :--- | :--- |
-| `Index-temp1.html` | Giao diện **Apple Liquid Glass (Apple Light Glass mặc định + Dark Glass toggle)** kèm **Floating Glass Left Sidebar** (thu gọn capsule `72px`, viên thuốc kính trượt, tìm nhanh `⌘K`, cây lọc danh mục & mobile bottom nav). |
+| Skill | Đường dẫn | Mô tả |
+| :--- | :--- | :--- |
+| `appleglass` | `skills/index/appleglass/` | Giao diện **Apple Liquid Glass (Apple Light Glass mặc định + Dark Glass toggle)** kèm **Floating Glass Left Sidebar** (thu gọn capsule `72px`, viên thuốc kính trượt, tìm nhanh `⌘K`, cây lọc danh mục & mobile bottom nav). |
 
 ---
 
@@ -33,8 +35,10 @@ Mỗi khi có chỉnh sửa hoặc thêm skill mới trên GitHub, trên Ubuntu 
 cd ~/agy-skills && git pull && ./install.sh
 ```
 
+*(Script `install.sh` sẽ tự dọn symlink cũ bị gãy khi có skill đổi tên/di chuyển.)*
+
 ## Cách sử dụng trong Conversation
 
-Mở bất kỳ conversation mới nào trên Ubuntu Server và nhắn:
+Mở bất kỳ conversation mới nào và nhắn:
 
-> *"Áp dụng skill Index-temp1.html cho giao diện dự án này."*
+> *"Áp dụng skill appleglass cho giao diện dự án này."*

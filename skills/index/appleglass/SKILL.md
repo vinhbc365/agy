@@ -1,14 +1,14 @@
 ---
-name: Index-temp1.html
-description: Apple Liquid Glass + Floating Glass Left Sidebar UI template ("Index-temp1.html"). Use this skill whenever the user asks to apply "Index-temp1.html", "index-temp1", or the Apple Light Glass / Dark Glass Floating Sidebar dashboard design system to a web app, Google Apps Script UI, admin dashboard, or landing page.
+name: appleglass
+description: Apple Liquid Glass + Floating Glass Left Sidebar UI template ("appleglass"). Use this skill whenever the user asks to apply "appleglass", Apple Liquid Glass, or the Apple Light Glass / Dark Glass Floating Sidebar dashboard design system to a web app, Google Apps Script UI, admin dashboard, or landing page.
 ---
-# Index-temp1.html — Apple Liquid Glass & Floating Glass Sidebar Template
+# appleglass — Apple Liquid Glass & Floating Glass Sidebar Template
 
 Use this skill to apply the verified **Apple Liquid Glass (Apple Light Glass default + Dark Glass toggle)** design system with a **Floating Glass Left Sidebar** to any web app, dashboard, or Google Apps Script project.
 
 ## Bundled Reference Template
 
-Fetch the complete production reference file `assets/Index-temp1.html` using `get_skill_resources` (`filenames: ["assets/Index-temp1.html"]`) whenever you need exact CSS rules, markup structure, or JavaScript interaction helpers.
+Fetch the complete production reference file `assets/appleglass.html` using `get_skill_resources` (`filenames: ["assets/appleglass.html"]`) whenever you need exact CSS rules, markup structure, or JavaScript interaction helpers.
 
 ## Core Design System Specifications
 
@@ -52,7 +52,7 @@ Fetch the complete production reference file `assets/Index-temp1.html` using `ge
 
 ## Workflow When Applying to a New Project
 
-1. Read `assets/Index-temp1.html` via `get_skill_resources` to reuse the exact CSS variables, `.glass-sidebar` rules, gliding pill logic, and modal styling.
+1. Read `assets/appleglass.html` via `get_skill_resources` to reuse the exact CSS variables, `.glass-sidebar` rules, gliding pill logic, and modal styling.
 2. Map the target project's navigation pages, quick-search target, category tree (e.g., banks, projects, departments, or tags), KPIs, and charts into the template structure.
 3. Preserve all existing backend/API contracts and DOM IDs of the target project (or create clean new ones for greenfield apps).
 4. Verify JS syntax, DOM ID integrity, and both **Apple Light Glass** and **Dark Glass** contrast before finishing.
