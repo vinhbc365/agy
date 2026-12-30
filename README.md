@@ -2,7 +2,7 @@
 
 Kho lưu trữ các **Skill cá nhân** dùng chung cho Antigravity (`agy` CLI / IDE) và các AI coding agent trên Ubuntu Server / Linux / macOS.
 
-Cấu trúc thư mục thống nhất với kho Drive `antigravity/agy/skills/`.
+Đây là **kho gốc duy nhất** cho toàn bộ skill (kèm `assets/`). Danh mục tóm tắt và ghi chú chung được lưu tại Google Drive (`antigravity/agy/README.md`).
 
 ## Danh sách Skill hiện có
 
