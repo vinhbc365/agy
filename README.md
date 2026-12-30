@@ -9,6 +9,7 @@ Cấu trúc thư mục thống nhất với kho Drive `antigravity/agy/skills/`.
 | Skill | Đường dẫn | Mô tả |
 | :--- | :--- | :--- |
 | `appleglass` | `skills/index/appleglass/` | Giao diện **Apple Liquid Glass (Apple Light Glass mặc định + Dark Glass toggle)** kèm **Floating Glass Left Sidebar** (thu gọn capsule `72px`, viên thuốc kính trượt, tìm nhanh `⌘K`, cây lọc danh mục & mobile bottom nav). |
+| `aurora` | `skills/index/aurora/` | Dashboard thống kê **Dark Glass mặc định (+ Apple Light Glass toggle)** với ánh sáng aurora, **Floating Glass Left Sidebar** chứa cây lọc nhanh, **5 thẻ KPI**, **3 biểu đồ cột ngang lọc chéo** & bảng dữ liệu tự mở. |
 
 ---
 

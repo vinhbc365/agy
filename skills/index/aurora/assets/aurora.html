@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phác thảo: Thống kê khách hàng — appleglass Sidebar</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Dark Glass (default to match user screenshot) */
+    body {
+      --page-bg: #060918;
+      --text-1: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --glass-bg: rgba(255, 255, 255, 0.055);
+      --glass-bg-strong: rgba(15, 22, 45, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-hi: rgba(255, 255, 255, 0.2);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --hover-bg: rgba(255, 255, 255, 0.08);
+      --glide-bg: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+      --glide-border: rgba(255,255,255,0.22);
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --divider: rgba(255, 255, 255, 0.09);
+      --bar-track: rgba(255, 255, 255, 0.06);
+      --lime: #a3e635;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      background: var(--page-bg);
+      color: var(--text-1);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Apple Light Glass */
+    body.light-mode {
+      --page-bg: #f5f6fa;
+      --text-1: #1d1d1f;
+      --text-2: #424245;
+      --text-3: #6e6e73;
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-border-hi: rgba(0, 0, 0, 0.08);
+      --glass-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --hover-bg: rgba(0, 0, 0, 0.045);
+      --glide-bg: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.58));
+      --glide-border: rgba(0,0,0,0.08);
+      --input-bg: rgba(255, 255, 255, 0.72);
+      --divider: rgba(0, 0, 0, 0.08);
+      --bar-track: rgba(0, 0, 0, 0.05);
+      --lime: #4d9e0f;
+      --cyan: #0071e3;
+      --amber: #c96400;
+      --emerald: #248a3d;
+    }
+
+    /* Ambient aurora blobs */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(110px);
+      opacity: 0.34;
+      transition: opacity 0.35s ease;
+    }
+    body.light-mode .blob { opacity: 0.28; }
+    .blob-1 { width: 460px; height: 460px; top: -120px; left: -80px; background: #10b981; }
+    .blob-2 { width: 520px; height: 520px; top: 10%; right: -140px; background: #3b82f6; }
+    .blob-3 { width: 440px; height: 440px; bottom: -120px; left: 32%; background: #f59e0b; opacity: 0.22; }
+    body.light-mode .blob-1 { background: #34d399; }
+    body.light-mode .blob-2 { background: #38bdf8; }
+    body.light-mode .blob-3 { background: #a78bfa; opacity: 0.22; }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: saturate(190%) blur(28px);
+      -webkit-backdrop-filter: saturate(190%) blur(28px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 18px;
+      padding: 16px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Floating Glass Left Sidebar */
+    .glass-sidebar {
+      position: sticky;
+      top: 16px;
+      height: calc(100vh - 32px);
+      width: 266px;
+      flex-shrink: 0;
+      border-radius: 26px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: saturate(190%) blur(30px);
+      -webkit-backdrop-filter: saturate(190%) blur(30px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+      transition: width 0.32s cubic-bezier(.22, 1, .36, 1), border-radius 0.32s cubic-bezier(.22, 1, .36, 1), padding 0.32s ease;
+    }
+
+    .glass-sidebar.collapsed {
+      width: 72px;
+      border-radius: 36px;
+      padding: 14px 10px;
+    }
+
+    .sb-collapse-btn {
+      position: absolute;
+      top: 22px;
+      right: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #1d1d1f;
+      border: 1px solid rgba(0,0,0,0.1);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      transition: transform 0.25s ease;
+    }
+    .sb-collapse-btn:hover { transform: scale(1.08); }
+    .glass-sidebar.collapsed .sb-collapse-btn svg { transform: rotate(180deg); }
+
+    .sb-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9, #a855f7);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+      transition: transform 0.55s cubic-bezier(.22,1,.36,1);
+    }
+    .sb-logo.spin { transform: rotate(360deg) scale(1.08); }
+
+    .sb-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-hi);
+      margin-top: 12px;
+    }
+    .sb-search input {
+      background: transparent;
+      border: 0;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--text-1);
+    }
+    .sb-search input::placeholder { color: var(--text-3); }
+
+    .sb-kbd {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--glass-border-hi);
+      color: var(--text-3);
+      flex-shrink: 0;
+    }
+
+    .sb-scroll {
+      position: relative;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      margin-top: 12px;
+      padding-right: 2px;
+    }
+    .sb-scroll::-webkit-scrollbar { width: 4px; }
+    .sb-scroll::-webkit-scrollbar-thumb { background: var(--glass-border-hi); border-radius: 99px; }
+
+    .sb-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
+      padding: 8px 12px 4px;
+      text-transform: uppercase;
+    }
+
+    .sb-nav-wrap { position: relative; }
+    .sb-glide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--glide-bg);
+      border: 1px solid var(--glide-border);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), opacity 0.2s ease;
+      z-index: 0;
+    }
+
+    .nav-item {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-item:hover, .nav-item.active { color: var(--text-1); font-weight: 600; }
+
+    .pill-count {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--hover-bg);
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill-alert {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      font-weight: 600;
+    }
+    body.light-mode .pill-alert { color: #d70015; }
+
+    /* Collapsible tree filter */
+    .tree-group { margin-top: 4px; }
+    .tree-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .tree-trigger:hover { background: var(--hover-bg); color: var(--text-1); }
+    .tree-list {
+      margin-left: 20px;
+      padding-left: 10px;
+      border-left: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+    }
+    .tree-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tree-item:hover { background: var(--hover-bg); color: var(--text-1); }
+    .tree-item.selected { background: rgba(56, 189, 248, 0.16); color: var(--text-1); font-weight: 600; }
+    .tree-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+
+    /* Footer switch */
+    .sb-footer {
+      border-top: 1px solid var(--divider);
+      padding-top: 10px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sb-switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.35);
+      border: 1px solid var(--glass-border-hi);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.22s ease;
+    }
+    .sb-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      transition: transform 0.22s ease;
+    }
+    .sb-switch.on { background: #0ea5e9; }
+    .sb-switch.on::after { transform: translateX(18px); }
+
+    /* Collapsed state hide/center */
+    .glass-sidebar.collapsed .hide-collapsed { display: none !important; }
+    .glass-sidebar.collapsed .nav-item {
+      justify-content: center;
+      padding: 0;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto;
+    }
+    .glass-sidebar.collapsed .sb-glide {
+      width: 46px;
+      height: 46px;
+      left: 50%;
+      margin-left: -23px;
+    }
+    .glass-sidebar.collapsed .sb-header { justify-content: center; }
+    .glass-sidebar.collapsed .sb-search {
+      justify-content: center;
+      padding: 0;
+      width: 46px;
+      height: 42px;
+      margin: 12px auto 0;
+      cursor: pointer;
+    }
+    .glass-sidebar.collapsed .sb-footer-row { justify-content: center; }
+
+    /* Floating tooltip on collapsed */
+    .glass-sidebar.collapsed [data-tip] { position: relative; }
+    .glass-sidebar.collapsed [data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 58px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border-hi);
+      color: var(--text-1);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Bar chart */
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(92px, 128px) 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      color: var(--text-2);
+      transition: background 0.16s ease;
+    }
+    .bar-row:hover { background: var(--hover-bg); color: var(--text-1); }
+    .bar-row.selected { background: rgba(56, 189, 248, 0.14); color: var(--text-1); font-weight: 600; }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bar-track);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* Mobile topbar + bottom nav */
+    .mobile-topbar, .bottom-nav { display: none; }
+    @media (max-width: 900px) {
+      .app-shell { flex-direction: column; padding: 10px 10px 76px; gap: 12px; }
+      .glass-sidebar { display: none; }
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: 18px;
+        position: sticky;
+        top: 8px;
+        z-index: 30;
+      }
+      .bottom-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        height: 58px;
+        border-radius: 22px;
+        z-index: 40;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Topbar -->
+    <div class="mobile-topbar glass">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="sb-logo" style="width:32px;height:32px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-bold tracking-wide truncate">THỐNG KÊ KHÁCH HÀNG</div>
+          <div class="text-[11px] opacity-65 mono">1.238 bản ghi</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-full text-xs border border-[var(--glass-border-hi)] bg-[var(--hover-bg)]">
+          <span id="mobileThemeLabel">Sáng</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Glass Left Sidebar (appleglass) -->
+    <aside id="sidebar" class="glass-sidebar">
+      <button id="collapseBtn" class="sb-collapse-btn" onclick="toggleCollapse()" title="Thu gọn / mở rộng sidebar" aria-label="Thu gọn sidebar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <!-- Brand -->
+      <div class="sb-header flex items-center gap-2.5 px-1">
+        <div id="sbLogo" class="sb-logo">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        </div>
+        <div class="hide-collapsed min-w-0">
+          <div class="text-sm font-bold leading-tight truncate">Khách hàng</div>
+          <div class="text-xs opacity-65 truncate">Apple Glass · Dashboard</div>
+        </div>
+      </div>
+
+      <!-- Search Pill -->
+      <div class="sb-search" onclick="focusSearch()" data-tip="Tìm kiếm (⌘K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-65 shrink-0"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" class="hide-collapsed" type="text" placeholder="Tìm KH, MSKH, URL..." oninput="applyFilters()" />
+        <span class="sb-kbd hide-collapsed">⌘K</span>
+      </div>
+
+      <!-- Scrollable Nav + Trees -->
+      <div class="sb-scroll">
+        <div class="sb-label hide-collapsed">Chính</div>
+        <div id="navWrap" class="sb-nav-wrap">
+          <div id="sbGlide" class="sb-glide" style="transform:translateY(0px)"></div>
+          <button class="nav-item active" data-nav="overview" data-tip="Tổng quan" onclick="setView('overview', this)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span class="hide-collapsed">Tổng quan</span>
+            <span class="pill-count hide-collapsed">1.238</span>
+          </button>
+          <button class="nav-item" data-nav="customers" data-tip="Danh sách KH" onclick="setView('customers', this)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="hide-collapsed">Danh sách KH</span>
+          </button>
+          <button class="nav-item" data-nav="notes" data-tip="Có ghi chú" onclick="filterNotes(this)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            <span class="hide-collapsed">Có ghi chú</span>
+            <span class="pill-alert hide-collapsed">12</span>
+          </button>
+          <button class="nav-item" data-nav="reports" data-tip="In báo cáo" onclick="alert('Bản phác thảo: mở chế độ in báo cáo PDF/Print.')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span class="hide-collapsed">In báo cáo</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Category Filter Trees -->
+        <div class="hide-collapsed mt-3">
+          <div class="flex items-center justify-between px-3 pb-1">
+            <span class="sb-label p-0">Bộ lọc nhanh</span>
+            <button id="clearFilterBtn" onclick="clearAllFilters()" class="text-[11px] text-[#38bdf8] hover:underline hidden">Xóa lọc</button>
+          </div>
+
+          <div class="tree-group">
+            <button class="tree-trigger" onclick="toggleTree('treeProvince')">
+              <span class="opacity-60">▾</span> Tỉnh / Thành <span class="ml-auto text-[11px] opacity-55">8</span>
+            </button>
+            <div id="treeProvince" class="tree-list"></div>
+          </div>
+
+          <div class="tree-group mt-1">
+            <button class="tree-trigger" onclick="toggleTree('treeProduct')">
+              <span class="opacity-60">▾</span> Sản phẩm <span class="ml-auto text-[11px] opacity-55">4</span>
+            </button>
+            <div id="treeProduct" class="tree-list"></div>
+          </div>
+
+          <div class="tree-group mt-1">
+            <button class="tree-trigger" onclick="toggleTree('treeServer')">
+              <span class="opacity-60">▸</span> Máy chủ <span class="ml-auto text-[11px] opacity-55">1</span>
+            </button>
+            <div id="treeServer" class="tree-list hidden">
+              <button class="tree-item" onclick="toggleServerFilter()">
+                <span class="tree-dot" style="background:#a78bfa"></span>
+                <span class="flex-1 truncate">Server chính</span>
+                <span class="mono opacity-65">1.238</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="sb-footer">
+        <div class="sb-footer-row flex items-center justify-between px-2" data-tip="Chuyển Sáng / Tối">
+          <div class="flex items-center gap-2 hide-collapsed text-xs" style="color:var(--text-2)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="themeText">Chế độ tối</span>
+          </div>
+          <button id="themeSwitch" class="sb-switch on" onclick="toggleTheme()" aria-label="Chuyển sáng tối"></button>
+        </div>
+
+        <div class="sb-footer-row flex items-center gap-2.5 px-1.5 py-1.5 rounded-2xl" style="background:var(--hover-bg)">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-xs font-bold text-white shrink-0">QT</div>
+          <div class="hide-collapsed min-w-0 flex-1">
+            <div class="text-xs font-semibold truncate">Quản trị viên</div>
+            <div class="text-[11px] opacity-60 truncate">Phiên 8 giờ · SHA-256</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 space-y-4">
+      <!-- Slim Top Header (No cluttered Filter Bar!) -->
+      <header class="glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base font-bold tracking-tight">THỐNG KÊ KHÁCH HÀNG</h1>
+            <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full border border-[var(--glass-border-hi)] bg-[var(--hover-bg)]" style="color:var(--text-2)">
+              <span class="w-2 h-2 rounded-full" style="background:var(--emerald)"></span>
+              <span id="activeFilterLabel" class="mono">16:23:16 30/12/2026 · 1.238 bản ghi</span>
+            </span>
+          </div>
+          <p class="text-xs mt-0.5" style="color:var(--text-3)">
+            Bản phác thảo áp dụng <strong class="font-semibold" style="color:var(--text-2)">appleglass Floating Sidebar</strong> — thử thu gọn sidebar, chuyển Sáng/Tối hoặc nhấn cột biểu đồ để lọc.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearAllFilters()" class="px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--glass-border-hi)] bg-[var(--hover-bg)] hover:opacity-80">Làm mới</button>
+          <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--glass-border-hi)] bg-[var(--hover-bg)] hover:opacity-80">
+            <span id="topThemeBtn">☀ Sáng</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Filter Chips (only visible when filtering) -->
+      <div id="filterChips" class="hidden flex flex-wrap items-center gap-2"></div>
+
+      <!-- 5 KPI Cards (pulled straight up thanks to moving Filter Bar into sidebar!) -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="glass rounded-2xl p-3.5" style="border-color: rgba(163, 230, 53, 0.38);">
+          <div class="flex items-center justify-between text-xs" style="color:var(--text-2)">
+            <span>Tổng khách hàng</span>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center" style="background:rgba(163,230,53,0.16); color:var(--lime)">👥</span>
+          </div>
+          <div id="kpiTotal" class="text-2xl font-bold mono mt-1.5" style="color:var(--lime)">1.238</div>
+          <div id="kpiTotalSub" class="text-xs mt-0.5" style="color:var(--text-3)">100% toàn bộ dữ liệu</div>
+        </div>
+
+        <div class="glass rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-xs" style="color:var(--text-2)">
+            <span>Tỉnh / Thành</span>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center bg-[var(--hover-bg)]">📍</span>
+          </div>
+          <div id="kpiProvinces" class="text-2xl font-bold mono mt-1.5">8</div>
+          <div class="text-xs mt-0.5" style="color:var(--text-3)">Top: Khánh Hòa (728)</div>
+        </div>
+
+        <div class="glass rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-xs" style="color:var(--text-2)">
+            <span>Tên miền</span>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center bg-[var(--hover-bg)]">🌐</span>
+          </div>
+          <div class="text-2xl font-bold mono mt-1.5">20</div>
+          <div class="text-xs mt-0.5" style="color:var(--text-3)">TB 62 KH / dự án</div>
+        </div>
+
+        <div class="glass rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-xs" style="color:var(--text-2)">
+            <span>Sản phẩm</span>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center bg-[var(--hover-bg)]">🧩</span>
+          </div>
+          <div class="text-2xl font-bold mono mt-1.5">4</div>
+          <div class="text-xs mt-0.5" style="color:var(--text-3)">Top: QLTS (66,7%)</div>
+        </div>
+
+        <div class="glass rounded-2xl p-3.5 col-span-2 sm:col-span-1">
+          <div class="flex items-center justify-between text-xs" style="color:var(--text-2)">
+            <span>Máy chủ</span>
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center bg-[var(--hover-bg)]">🖥</span>
+          </div>
+          <div class="text-2xl font-bold mono mt-1.5">1</div>
+          <div class="text-xs mt-0.5" style="color:var(--text-3)">Có ghi chú: 12 KH</div>
+        </div>
+      </section>
+
+      <!-- 3 Interactive Horizontal Bar Charts -->
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-3.5">
+        <!-- Provinces -->
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-sm font-semibold">Theo tỉnh / thành phố <span class="ml-1 text-xs px-2 py-0.5 rounded-full bg-[var(--hover-bg)] mono">8</span></h2>
+          </div>
+          <p class="text-xs mb-3" style="color:var(--text-3)">Nhấp cột để lọc nhanh</p>
+          <div id="chartProvince" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <!-- Products / Server -->
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-sm font-semibold truncate">Theo <span id="midChartTitle">sản phẩm</span></h2>
+            <div class="flex rounded-full p-0.5 border border-[var(--glass-border-hi)] bg-[var(--hover-bg)] text-xs shrink-0">
+              <button id="grpProdBtn" onclick="setMidChartMode('product')" class="px-2.5 py-0.5 rounded-full font-medium" style="background:var(--glide-bg)">Sản phẩm</button>
+              <button id="grpSrvBtn" onclick="setMidChartMode('server')" class="px-2.5 py-0.5 rounded-full font-medium opacity-70">Máy chủ</button>
+            </div>
+          </div>
+          <p class="text-xs mb-3" style="color:var(--text-3)">Chuyển nhóm hoặc nhấp cột để lọc</p>
+          <div id="chartProduct" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Domains -->
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-sm font-semibold">Theo tên miền <span class="ml-1 text-xs px-2 py-0.5 rounded-full bg-[var(--hover-bg)] mono">20</span></h2>
+            <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--glass-border-hi)] bg-[var(--hover-bg)]">Top 10</span>
+          </div>
+          <p class="text-xs mb-3" style="color:var(--text-3)">Xếp hạng theo số khách hàng</p>
+          <div id="chartDomain" class="space-y-1.5 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- Collapsible / Lazy-load Customer Table Bar -->
+      <section class="glass rounded-2xl overflow-hidden">
+        <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs" style="color:var(--text-2)">
+            <span>🔍</span>
+            <span id="tableHint">Danh sách khách hàng tự động hiện khi bạn tìm kiếm, chọn bộ lọc hoặc nhấp vào biểu đồ.</span>
+          </div>
+          <button onclick="toggleTable()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--glass-border-hi)] bg-[var(--hover-bg)] hover:opacity-85">
+            <span id="toggleTableBtn">Xem mẫu danh sách</span>
+          </button>
+        </div>
+
+        <div id="tableWrap" class="hidden border-t border-[var(--divider)] overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead style="color:var(--text-3); background:var(--hover-bg)">
+              <tr>
+                <th class="px-4 py-2.5 font-semibold">MSKH</th>
+                <th class="px-4 py-2.5 font-semibold">Tên khách hàng</th>
+                <th class="px-4 py-2.5 font-semibold">Tỉnh / TP</th>
+                <th class="px-4 py-2.5 font-semibold">Sản phẩm</th>
+                <th class="px-4 py-2.5 font-semibold">Tên miền</th>
+                <th class="px-4 py-2.5 font-semibold">Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-[var(--divider)]"></tbody>
+          </table>
+          <div class="px-4 py-2 text-[11px] opacity-60">Dữ liệu bảng trên là dữ liệu minh họa cho bản phác thảo giao diện; các con số KPI và biểu đồ lấy đúng theo ảnh chụp màn hình của bạn.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav glass text-[11px]">
+      <button onclick="setView('overview', null)" class="flex flex-col items-center gap-0.5 font-semibold">
+        <span>📊</span><span>Tổng quan</span>
+      </button>
+      <button onclick="toggleTable(true)" class="flex flex-col items-center gap-0.5 opacity-75">
+        <span>👥</span><span>Danh sách</span>
+      </button>
+      <button onclick="filterNotes(null)" class="flex flex-col items-center gap-0.5 opacity-75">
+        <span>📝</span><span>Ghi chú</span>
+      </button>
+      <button onclick="toggleTheme()" class="flex flex-col items-center gap-0.5 opacity-75">
+        <span>🌗</span><span>Giao diện</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const PROVINCES = [
+      { name: "Khánh Hòa", count: 728, color: "#a3e635" },
+      { name: "Đắk Lắk", count: 166, color: "#84cc16" },
+      { name: "Nghệ An", count: 120, color: "#65a30d" },
+      { name: "Huế", count: 109, color: "#4ade80" },
+      { name: "Gia Lai", count: 71, color: "#2dd4bf" },
+      { name: "Đà Nẵng", count: 29, color: "#38bdf8" },
+      { name: "Thanh Hóa", count: 10, color: "#818cf8" },
+      { name: "Quảng Trị", count: 5, color: "#c084fc" }
+    ];
+
+    const PRODUCTS = [
+      { name: "QLTS", count: 826, color: "#38bdf8" },
+      { name: "KTHC", count: 206, color: "#0ea5e9" },
+      { name: "HTHS", count: 165, color: "#60a5fa" },
+      { name: "HTCV", count: 41, color: "#818cf8" }
+    ];
+
+    const DOMAINS = [
+      { name: "qltskhanhhoa.dtsofthc...", count: 560, prov: "Khánh Hòa", prod: "QLTS" },
+      { name: "qltsdaklak.dtsofthcm.c...", count: 122, prov: "Đắk Lắk", prod: "QLTS" },
+      { name: "kthchue.dtsoft.vn", count: 99, prov: "Huế", prod: "KTHC" },
+      { name: "hthskhanhhoa.dtsofthc...", count: 78, prov: "Khánh Hòa", prod: "HTHS" },
+      { name: "gialaiqlts.dtsofthcm.com", count: 67, prov: "Gia Lai", prod: "QLTS" },
+      { name: "kthckhanhhoa.dtsoft.vn", count: 55, prov: "Khánh Hòa", prod: "KTHC" },
+      { name: "qltsnghean.dtsoft.vn", count: 50, prov: "Nghệ An", prod: "QLTS" },
+      { name: "hths-snnnghean.dtsoft.vn", count: 38, prov: "Nghệ An", prod: "HTHS" },
+      { name: "htcvkhanhhoa.dtsoft.vn", count: 35, prov: "Khánh Hòa", prod: "HTCV" },
+      { name: "kthcdanang.dtsoft.vn", count: 29, prov: "Đà Nẵng", prod: "KTHC" }
+    ];
+
+    const SAMPLE_ROWS = [
+      { id: "KH-001", name: "Trung tâm hành chính Khánh Hòa (mẫu)", prov: "Khánh Hòa", prod: "QLTS", domain: "qltskhanhhoa.dtsofthc...", note: "Cần gia hạn Q1" },
+      { id: "KH-014", name: "Sở NN Đắk Lắk (mẫu)", prov: "Đắk Lắk", prod: "QLTS", domain: "qltsdaklak.dtsofthcm.c...", note: "" },
+      { id: "KH-027", name: "Đơn vị kế toán Huế (mẫu)", prov: "Huế", prod: "KTHC", domain: "kthchue.dtsoft.vn", note: "Đã cập nhật" },
+      { id: "KH-039", name: "Ban QLDA Nha Trang (mẫu)", prov: "Khánh Hòa", prod: "HTHS", domain: "hthskhanhhoa.dtsofthc...", note: "" },
+      { id: "KH-052", name: "Chi cục Gia Lai (mẫu)", prov: "Gia Lai", prod: "QLTS", domain: "gialaiqlts.dtsofthcm.com", note: "" },
+      { id: "KH-066", name: "Sở NN Nghệ An (mẫu)", prov: "Nghệ An", prod: "HTHS", domain: "hths-snnnghean.dtsoft.vn", note: "Có ghi chú" },
+      { id: "KH-078", name: "Phòng TCKT Đà Nẵng (mẫu)", prov: "Đà Nẵng", prod: "KTHC", domain: "kthcdanang.dtsoft.vn", note: "" },
+      { id: "KH-091", name: "Văn phòng HTCV Khánh Hòa (mẫu)", prov: "Khánh Hòa", prod: "HTCV", domain: "htcvkhanhhoa.dtsoft.vn", note: "" }
+    ];
+
+    let state = {
+      province: null,
+      product: null,
+      domain: null,
+      onlyNotes: false,
+      midMode: "product",
+      tableOpen: false
+    };
+
+    function fmt(n) { return n.toLocaleString("vi-VN"); }
+
+    function renderTrees() {
+      document.getElementById("treeProvince").innerHTML = PROVINCES.map(p => `
+        <button class="tree-item ${state.province === p.name ? 'selected' : ''}" onclick="toggleFilter('province','${p.name}')">
+          <span class="tree-dot" style="background:${p.color}"></span>
+          <span class="flex-1 truncate">${p.name}</span>
+          <span class="mono opacity-65">${p.count}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("treeProduct").innerHTML = PRODUCTS.map(p => `
+        <button class="tree-item ${state.product === p.name ? 'selected' : ''}" onclick="toggleFilter('product','${p.name}')">
+          <span class="tree-dot" style="background:${p.color}"></span>
+          <span class="flex-1 truncate">${p.name}</span>
+          <span class="mono opacity-65">${p.count}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderCharts() {
+      const maxP = Math.max(...PROVINCES.map(x => x.count));
+      document.getElementById("chartProvince").innerHTML = PROVINCES.map(p => `
+        <button class="bar-row ${state.province === p.name ? 'selected' : ''}" onclick="toggleFilter('province','${p.name}')">
+          <span class="truncate">${p.name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(p.count / maxP * 100).toFixed(1)}%; background:var(--lime)"></div></div>
+          <span class="mono text-right">${p.count}</span>
+        </button>
+      `).join("");
+
+      const midData = state.midMode === "product"
+        ? PRODUCTS
+        : [{ name: "Server chính", count: 1238, color: "#38bdf8" }];
+      const maxM = Math.max(...midData.map(x => x.count));
+      document.getElementById("chartProduct").innerHTML = midData.map(p => `
+        <button class="bar-row ${state.product === p.name ? 'selected' : ''}" onclick="${state.midMode === 'product' ? `toggleFilter('product','${p.name}')` : ''}">
+          <span class="truncate">${p.name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(p.count / maxM * 100).toFixed(1)}%; background:var(--cyan)"></div></div>
+          <span class="mono text-right">${fmt(p.count)}</span>
+        </button>
+      `).join("");
+
+      const maxD = Math.max(...DOMAINS.map(x => x.count));
+      document.getElementById("chartDomain").innerHTML = DOMAINS.map(d => `
+        <button class="bar-row ${state.domain === d.name ? 'selected' : ''}" onclick="toggleFilter('domain','${d.name}')">
+          <span class="truncate">${d.name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(d.count / maxD * 100).toFixed(1)}%; background:var(--amber)"></div></div>
+          <span class="mono text-right">${d.count}</span>
+        </button>
+      `).join("");
+    }
+
+    function computeKpiTotal() {
+      if (state.onlyNotes) return 12;
+      if (state.domain) return (DOMAINS.find(x => x.name === state.domain) || {}).count || 0;
+      if (state.province && !state.product) return (PROVINCES.find(x => x.name === state.province) || {}).count || 0;
+      if (state.product && !state.province) return (PRODUCTS.find(x => x.name === state.product) || {}).count || 0;
+      if (state.province && state.product) {
+        const pShare = ((PROVINCES.find(x => x.name === state.province) || {}).count || 0) / 1238;
+        const prCount = ((PRODUCTS.find(x => x.name === state.product) || {}).count || 0);
+        return Math.max(1, Math.round(prCount * pShare));
+      }
+      return 1238;
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const hasFilter = !!(state.province || state.product || state.domain || state.onlyNotes || q);
+      document.getElementById("clearFilterBtn").classList.toggle("hidden", !hasFilter);
+
+      const total = computeKpiTotal();
+      document.getElementById("kpiTotal").textContent = fmt(total);
+      document.getElementById("kpiTotalSub").textContent = total === 1238
+        ? "100% toàn bộ dữ liệu"
+        : `${(total / 1238 * 100).toFixed(1)}% toàn bộ dữ liệu`;
+
+      // Chips
+      const chips = [];
+      if (state.province) chips.push(`Tỉnh: ${state.province}`);
+      if (state.product) chips.push(`SP: ${state.product}`);
+      if (state.domain) chips.push(`Domain: ${state.domain}`);
+      if (state.onlyNotes) chips.push("Có ghi chú");
+      if (q) chips.push(`Tìm: "${q}"`);
+
+      const chipEl = document.getElementById("filterChips");
+      if (chips.length) {
+        chipEl.classList.remove("hidden");
+        chipEl.innerHTML = chips.map(c => `<span class="px-2.5 py-1 rounded-full text-xs border border-[var(--glass-border-hi)] bg-[var(--hover-bg)]">${c}</span>`).join("")
+          + `<button onclick="clearAllFilters()" class="text-xs text-[#38bdf8] hover:underline ml-1">Xóa tất cả</button>`;
+        if (!state.tableOpen) toggleTable(true);
+      } else {
+        chipEl.classList.add("hidden");
+      }
+
+      // Filter sample table
+      const rows = SAMPLE_ROWS.filter(r => {
+        if (state.province && r.prov !== state.province) return false;
+        if (state.product && r.prod !== state.product) return false;
+        if (state.domain && r.domain !== state.domain) return false;
+        if (state.onlyNotes && !r.note) return false;
+        if (q && !(r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q) || r.domain.toLowerCase().includes(q) || r.prov.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById("tableBody").innerHTML = rows.length
+        ? rows.map(r => `
+          <tr class="hover:bg-[var(--hover-bg)]">
+            <td class="px-4 py-2.5 mono opacity-80">${r.id}</td>
+            <td class="px-4 py-2.5 font-medium">${r.name}</td>
+            <td class="px-4 py-2.5">${r.prov}</td>
+            <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full bg-[var(--hover-bg)] mono">${r.prod}</span></td>
+            <td class="px-4 py-2.5 mono opacity-75">${r.domain}</td>
+            <td class="px-4 py-2.5">${r.note ? `<span class="text-amber-400">${r.note}</span>` : '<span class="opacity-40">—</span>'}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" class="px-4 py-6 text-center opacity-60">Không có dòng mẫu nào khớp bộ lọc hiện tại.</td></tr>`;
+
+      renderTrees();
+      renderCharts();
+    }
+
+    function toggleFilter(key, val) {
+      state[key] = state[key] === val ? null : val;
+      applyFilters();
+    }
+
+    function toggleServerFilter() {
+      clearAllFilters();
+    }
+
+    function filterNotes(btn) {
+      state.onlyNotes = !state.onlyNotes;
+      if (btn) moveGlide(btn);
+      applyFilters();
+    }
+
+    function clearAllFilters() {
+      state.province = null;
+      state.product = null;
+      state.domain = null;
+      state.onlyNotes = false;
+      document.getElementById("searchInput").value = "";
+      applyFilters();
+    }
+
+    function setMidChartMode(mode) {
+      state.midMode = mode;
+      document.getElementById("midChartTitle").textContent = mode === "product" ? "sản phẩm" : "máy chủ";
+      const pBtn = document.getElementById("grpProdBtn");
+      const sBtn = document.getElementById("grpSrvBtn");
+      if (mode === "product") {
+        pBtn.style.background = "var(--glide-bg)"; pBtn.classList.remove("opacity-70");
+        sBtn.style.background = "transparent"; sBtn.classList.add("opacity-70");
+      } else {
+        sBtn.style.background = "var(--glide-bg)"; sBtn.classList.remove("opacity-70");
+        pBtn.style.background = "transparent"; pBtn.classList.add("opacity-70");
+      }
+      renderCharts();
+    }
+
+    function toggleTable(force) {
+      state.tableOpen = typeof force === "boolean" ? force : !state.tableOpen;
+      document.getElementById("tableWrap").classList.toggle("hidden", !state.tableOpen);
+      document.getElementById("toggleTableBtn").textContent = state.tableOpen ? "Thu gọn danh sách" : "Xem mẫu danh sách";
+    }
+
+    function toggleTree(id) {
+      document.getElementById(id).classList.toggle("hidden");
+    }
+
+    function toggleCollapse() {
+      const sb = document.getElementById("sidebar");
+      sb.classList.toggle("collapsed");
+      const active = document.querySelector(".nav-item.active");
+      if (active) setTimeout(() => moveGlide(active), 50);
+    }
+
+    function focusSearch() {
+      const sb = document.getElementById("sidebar");
+      if (sb.classList.contains("collapsed")) sb.classList.remove("collapsed");
+      setTimeout(() => document.getElementById("searchInput").focus(), 120);
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle("light-mode");
+      document.getElementById("themeSwitch").classList.toggle("on", !isLight);
+      document.getElementById("themeText").textContent = isLight ? "Chế độ sáng" : "Chế độ tối";
+      document.getElementById("topThemeBtn").textContent = isLight ? "☾ Tối" : "☀ Sáng";
+      document.getElementById("mobileThemeLabel").textContent = isLight ? "Tối" : "Sáng";
+      const logo = document.getElementById("sbLogo");
+      logo.classList.remove("spin");
+      void logo.offsetWidth;
+      logo.classList.add("spin");
+    }
+
+    function moveGlide(el) {
+      const glide = document.getElementById("sbGlide");
+      if (!el || !glide) return;
+      glide.style.transform = `translateY(${el.offsetTop}px)`;
+    }
+
+    function setView(view, btn) {
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (btn) { btn.classList.add("active"); moveGlide(btn); }
+      if (view === "customers") toggleTable(true);
+      if (view === "overview") toggleTable(false);
+    }
+
+    // Hover glide
+    const navWrap = document.getElementById("navWrap");
+    navWrap.querySelectorAll(".nav-item").forEach(item => {
+      item.addEventListener("mouseenter", () => moveGlide(item));
+    });
+    navWrap.addEventListener("mouseleave", () => {
+      moveGlide(navWrap.querySelector(".nav-item.active"));
+    });
+
+    // Cmd+K / Ctrl+K shortcut
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        focusSearch();
+      }
+    });
+
+    // Init
+    applyFilters();
+    moveGlide(navWrap.querySelector(".nav-item.active"));
+  </script>
+</body>
+</html>
