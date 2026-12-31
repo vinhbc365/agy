@@ -16,14 +16,11 @@ agy/
     │   └── aurora/
     │       ├── SKILL.md
     │       └── assets/aurora.html
-    ├── login/
-    │   ├── README.md
-    │   └── inspired/
-    │       ├── SKILL.md
-    │       └── assets/inspired.html
-    └── diagram/
+    └── login/
         ├── README.md
-        └── agy.html
+        └── inspired/
+            ├── SKILL.md
+            └── assets/inspired.html
 ```
 
 ## Danh sách Skill hiện có
@@ -33,12 +30,6 @@ agy/
 | `appleglass` | `skills/index/appleglass/` | Giao diện **Apple Liquid Glass (Apple Light Glass mặc định + Dark Glass toggle)** kèm **Floating Glass Left Sidebar** (thu gọn capsule `72px`, viên thuốc kính trượt, tìm nhanh `⌘K`, cây lọc danh mục & mobile bottom nav). |
 | `aurora` | `skills/index/aurora/` | Dashboard thống kê **Dark Glass mặc định (+ Apple Light Glass toggle)** với ánh sáng aurora, **Floating Glass Left Sidebar** chứa cây lọc nhanh, **5 thẻ KPI**, **3 biểu đồ cột ngang lọc chéo** & bảng dữ liệu tự mở. |
 | `inspired` | `skills/login/inspired/` | Trang đăng nhập **Glass-Inspired Liquid Glass** (Dark Dusk mặc định + Light Misty toggle), tab kéo/trượt `Sign in / Create account`, input dạng viên thuốc, nút `Sign in + →` biến hình `Signing in...`, công tắc `Enterprise SSO`, hiệu ứng sóng kính lan tỏa & OAuth `GitHub / Google`. |
-
-## Sơ đồ kiến trúc (Archify)
-
-| Bản vẽ | Đường dẫn | Mô tả |
-| :--- | :--- | :--- |
-| `agy.html` | [`skills/diagram/agy.html`](skills/diagram/agy.html) | Sơ đồ kiến trúc tương tác hệ sinh thái **AGY** (tạo bằng Archify v3.5, hỗ trợ phóng to/thu nhỏ, Dark/Light mode, `Shift+E` Direct Edit, xuất PNG/SVG/Excalidraw). |
 
 ---
 
