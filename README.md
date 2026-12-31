@@ -1,8 +1,27 @@
-# agy-skills
+# agy
 
 Kho lưu trữ các **Skill cá nhân** dùng chung cho Antigravity (`agy` CLI / IDE) và các AI coding agent trên Ubuntu Server / Linux / macOS.
 
 Đây là **kho gốc duy nhất** cho toàn bộ skill (kèm `assets/`). Danh mục tóm tắt và ghi chú chung được lưu tại Google Drive (`antigravity/agy/README.md`).
+
+## Cấu trúc thư mục
+
+```text
+agy/
+└── skills/
+    ├── index/
+    │   ├── appleglass/
+    │   │   ├── SKILL.md
+    │   │   └── assets/appleglass.html
+    │   └── aurora/
+    │       ├── SKILL.md
+    │       └── assets/aurora.html
+    └── login/
+        ├── README.md
+        └── inspired/
+            ├── SKILL.md
+            └── assets/inspired.html
+```
 
 ## Danh sách Skill hiện có
 
@@ -18,23 +37,23 @@ Kho lưu trữ các **Skill cá nhân** dùng chung cho Antigravity (`agy` CLI /
 
 ```bash
 # 1. Clone repo về máy ảo Ubuntu (dùng HTTPS hoặc SSH)
-git clone https://github.com/vinhbc365/agy-skills.git ~/agy-skills
+git clone https://github.com/vinhbc365/agy.git ~/agy
 
 # 2. Chạy script gắn symlink vào ~/.gemini/config/skills/
-chmod +x ~/agy-skills/install.sh
-~/agy-skills/install.sh
+chmod +x ~/agy/install.sh
+~/agy/install.sh
 ```
 
 > **Lưu ý với repo Private:**
 > - Nếu clone bằng HTTPS, bạn có thể đăng nhập sẵn bằng GitHub CLI (`gh auth login`) hoặc dùng Personal Access Token (PAT).
-> - Hoặc dùng SSH key (`git clone git@github.com:vinhbc365/agy-skills.git ~/agy-skills`).
+> - Hoặc dùng SSH key (`git clone git@github.com:vinhbc365/agy.git ~/agy`).
 
 ## Cập nhật sau này
 
 Mỗi khi có chỉnh sửa hoặc thêm skill mới trên GitHub, trên Ubuntu Server chỉ cần chạy:
 
 ```bash
-cd ~/agy-skills && git pull && ./install.sh
+cd ~/agy && git pull && ./install.sh
 ```
 
 *(Script `install.sh` sẽ tự dọn symlink cũ bị gãy khi có skill đổi tên/di chuyển.)*
