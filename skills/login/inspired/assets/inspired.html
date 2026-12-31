@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glass-Inspired Login Page — inspired</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Dark Glass Theme (Default — Dusk Mountain & Lake) */
+    body {
+      --bg-base: #0d1520;
+      --card-bg: rgba(20, 29, 43, 0.56);
+      --card-bg-2: rgba(14, 21, 33, 0.42);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --card-rim-top: rgba(255, 255, 255, 0.34);
+      --card-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--card-rim-top), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+      --text-1: #f8fafc;
+      --text-2: rgba(226, 232, 240, 0.78);
+      --text-3: rgba(148, 163, 184, 0.72);
+      --glass-pill: rgba(255, 255, 255, 0.075);
+      --glass-pill-hover: rgba(255, 255, 255, 0.13);
+      --glass-pill-border: rgba(255, 255, 255, 0.16);
+      --input-bg: rgba(15, 23, 36, 0.46);
+      --input-focus-bg: rgba(20, 31, 48, 0.65);
+      --input-focus-border: rgba(125, 211, 252, 0.55);
+      --tab-track: rgba(10, 16, 26, 0.42);
+      --tab-capsule: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.11) 100%);
+      --tab-capsule-border: rgba(255, 255, 255, 0.32);
+      --tab-capsule-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --cta-bg: linear-gradient(180deg, #ffffff 0%, #eaf0f7 100%);
+      --cta-text: #0f172a;
+      --cta-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 #ffffff;
+      --accent: #38bdf8;
+      --accent-solid: #2563eb;
+      --divider: rgba(255, 255, 255, 0.14);
+      --switch-off: rgba(255, 255, 255, 0.16);
+      --switch-on: #3b82f6;
+      --success: #34d399;
+      background: var(--bg-base);
+      color: var(--text-1);
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    /* Light Glass Theme (Misty Overcast Mountain & Lake) */
+    body.light-mode {
+      --bg-base: #cfdbe6;
+      --card-bg: rgba(255, 255, 255, 0.48);
+      --card-bg-2: rgba(241, 247, 252, 0.38);
+      --card-border: rgba(255, 255, 255, 0.78);
+      --card-rim-top: rgba(255, 255, 255, 0.96);
+      --card-shadow: 0 28px 70px rgba(15, 28, 46, 0.18), 0 6px 20px rgba(15, 28, 46, 0.08), inset 0 1.5px 0 var(--card-rim-top), inset 0 -1px 0 rgba(255, 255, 255, 0.42);
+      --text-1: #0f172a;
+      --text-2: rgba(30, 41, 59, 0.76);
+      --text-3: rgba(71, 85, 105, 0.78);
+      --glass-pill: rgba(255, 255, 255, 0.46);
+      --glass-pill-hover: rgba(255, 255, 255, 0.72);
+      --glass-pill-border: rgba(255, 255, 255, 0.76);
+      --input-bg: rgba(255, 255, 255, 0.46);
+      --input-focus-bg: rgba(255, 255, 255, 0.78);
+      --input-focus-border: rgba(37, 99, 235, 0.48);
+      --tab-track: rgba(255, 255, 255, 0.34);
+      --tab-capsule: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(244,248,252,0.82) 100%);
+      --tab-capsule-border: rgba(255, 255, 255, 0.98);
+      --tab-capsule-shadow: 0 6px 16px rgba(15, 23, 42, 0.11), inset 0 1px 0 #ffffff;
+      --cta-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      --cta-text: #0f172a;
+      --cta-shadow: 0 10px 24px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+      --accent: #0284c7;
+      --accent-solid: #2563eb;
+      --divider: rgba(15, 23, 42, 0.12);
+      --switch-off: rgba(15, 23, 42, 0.18);
+      --switch-on: #2563eb;
+      --success: #059669;
+    }
+
+    /* Full-bleed Scenic Backdrop (Mountain Lake + Glass Balcony) */
+    .scenic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scenic-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.55s ease, opacity 0.55s ease, transform 0.8s cubic-bezier(.22,1,.36,1);
+    }
+    .scenic-dark { opacity: 1; }
+    .scenic-light { position: absolute; inset: 0; opacity: 0; }
+    body.light-mode .scenic-dark { opacity: 0; }
+    body.light-mode .scenic-light { opacity: 1; }
+
+    /* Radial Liquid-Glass Distortion Wave Canvas */
+    #rippleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* Stage */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* Main Liquid Glass Card */
+    .glass-card {
+      position: relative;
+      width: 100%;
+      max-width: 406px;
+      border-radius: 28px;
+      padding: 22px 24px 24px;
+      background: linear-gradient(155deg, var(--card-bg) 0%, var(--card-bg-2) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.45s cubic-bezier(.22,1,.36,1), opacity 0.35s ease, background 0.4s ease, border-color 0.4s ease;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.42), rgba(255,255,255,0.04) 45%, rgba(255,255,255,0.18));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .glass-card.rippling {
+      transform: scale(0.985);
+    }
+
+    /* Header row */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-1);
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #38bdf8 0%, #2563eb 100%);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.42), inset 0 1px 1px rgba(255,255,255,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-pill-border);
+      background: var(--glass-pill);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+    .icon-circle-btn:hover {
+      background: var(--glass-pill-hover);
+      color: var(--text-1);
+      transform: translateY(-1px);
+    }
+    .icon-circle-btn:active { transform: scale(0.94); }
+
+    /* Title */
+    .heading-block {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .heading-block h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-1);
+    }
+    .heading-block p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    /* Draggable Liquid Glass Segmented Tabs */
+    .tabs-shell {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .tabs-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 244px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--tab-track);
+      border: 1px solid var(--glass-pill-border);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.14);
+      user-select: none;
+      touch-action: none;
+    }
+    .tab-capsule {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--tab-capsule);
+      border: 1px solid var(--tab-capsule-border);
+      box-shadow: var(--tab-capsule-shadow);
+      backdrop-filter: blur(14px) saturate(200%);
+      -webkit-backdrop-filter: blur(14px) saturate(200%);
+      transition: transform 0.34s cubic-bezier(.22, 1, .36, 1);
+      cursor: grab;
+      z-index: 1;
+    }
+    .tab-capsule.dragging {
+      transition: none;
+      cursor: grabbing;
+      transform-origin: center;
+    }
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      border: 0;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .tab-btn.active {
+      color: var(--text-1);
+      font-weight: 600;
+    }
+
+    /* Form Fields */
+    .field { margin-bottom: 13px; }
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+    .field-link {
+      font-size: 12px;
+      color: var(--text-2);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+    .field-link:hover { color: var(--text-1); text-decoration: underline; }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .pill-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-pill-border);
+      background: var(--input-bg);
+      color: var(--text-1);
+      padding: 0 16px;
+      font-size: 13.5px;
+      outline: none;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pill-input.has-icon { padding-right: 42px; }
+    .pill-input::placeholder { color: var(--text-3); }
+    .pill-input:focus {
+      background: var(--input-focus-bg);
+      border-color: var(--input-focus-border);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+    .input-inline-btn {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .input-inline-btn:hover { color: var(--text-1); background: var(--glass-pill); }
+
+    .clear-circle-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--glass-pill-border);
+      background: var(--glass-pill);
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+    .clear-circle-btn:hover { background: var(--glass-pill-hover); color: var(--text-1); }
+    .clear-circle-btn:active { transform: scale(0.92); }
+
+    /* Signup extra fields (Password strength + Confirm) */
+    .signup-extra {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.36s cubic-bezier(.22,1,.36,1), opacity 0.26s ease;
+    }
+    .signup-extra.open {
+      max-height: 220px;
+      opacity: 1;
+    }
+    .strength-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin: 7px 4px 5px;
+    }
+    .strength-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      padding: 0 4px 10px;
+    }
+    .strength-seg {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--glass-pill-border);
+      transition: background 0.25s ease;
+    }
+
+    /* Options Row */
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 2px 18px;
+      gap: 10px;
+    }
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 1px solid var(--glass-pill-border);
+      background: var(--input-bg);
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .custom-check:checked {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+    }
+    .custom-check:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .sso-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .sso-switch {
+      position: relative;
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-pill-border);
+      background: var(--switch-off);
+      cursor: pointer;
+      transition: background 0.24s ease;
+      padding: 0;
+    }
+    .sso-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: transform 0.24s cubic-bezier(.22,1,.36,1);
+    }
+    .sso-switch.on { background: var(--switch-on); border-color: transparent; }
+    .sso-switch.on::after { transform: translateX(14px); }
+
+    /* Morphing Split Primary CTA */
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      min-height: 44px;
+    }
+    .cta-pill {
+      height: 44px;
+      min-width: 122px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: var(--cta-shadow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: all 0.34s cubic-bezier(.22, 1, .36, 1);
+    }
+    .cta-pill:hover { transform: translateY(-1px); filter: brightness(1.03); }
+    .cta-pill:active { transform: scale(0.97); }
+    .cta-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      box-shadow: var(--cta-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.34s cubic-bezier(.22, 1, .36, 1);
+    }
+    .cta-arrow:hover { transform: translate(2px, -1px); }
+    .cta-row.loading .cta-pill { min-width: 164px; padding: 0 22px; }
+    .cta-row.loading .cta-arrow {
+      width: 0;
+      min-width: 0;
+      padding: 0;
+      margin-left: -8px;
+      opacity: 0;
+      border-width: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 2px solid rgba(15, 23, 42, 0.22);
+      border-top-color: #0f172a;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .cta-row.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Hairline Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--divider);
+    }
+
+    /* OAuth Buttons */
+    .oauth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .oauth-btn {
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-pill-border);
+      background: var(--glass-pill);
+      color: var(--text-1);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .oauth-btn:hover { background: var(--glass-pill-hover); transform: translateY(-1px); }
+    .oauth-btn:active { transform: scale(0.97); }
+
+    /* Post-login Success View */
+    .view-hidden { display: none; }
+    .success-badge {
+      width: 52px;
+      height: 52px;
+      margin: 4px auto 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .meta-box {
+      margin: 18px 0 20px;
+      padding: 13px 15px;
+      border-radius: 18px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-pill-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .meta-key { color: var(--text-3); }
+    .meta-val { color: var(--text-1); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+    .password-block {
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+      max-height: 120px;
+      opacity: 1;
+      overflow: hidden;
+    }
+    .password-block.sso-hidden {
+      max-height: 0;
+      opacity: 0;
+      margin: 0;
+    }
+
+    @media (max-width: 440px) {
+      .glass-card { padding: 18px 18px 20px; border-radius: 24px; }
+      .tabs-track { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Procedural Misty Mountain-Lake + Glass Balcony Backdrop (Zero external dependencies) -->
+  <div class="scenic-bg" aria-hidden="true">
+    <!-- Dark Dusk Scene -->
+    <svg class="scenic-svg scenic-dark" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e2a38"/>
+          <stop offset="48%" stop-color="#2c3a49"/>
+          <stop offset="100%" stop-color="#131c27"/>
+        </linearGradient>
+        <radialGradient id="mistD" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#5a7086" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#121a24" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lakeD" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a2533"/>
+          <stop offset="55%" stop-color="#111a26"/>
+          <stop offset="100%" stop-color="#0b1119"/>
+        </linearGradient>
+        <linearGradient id="glassRailD" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyD)"/>
+      <rect width="1440" height="900" fill="url(#mistD)"/>
+      <!-- Distant misty mountains -->
+      <path d="M0 520 Q210 380 420 465 T890 430 T1440 350 L1440 600 L0 600 Z" fill="#1b2634" opacity="0.88"/>
+      <path d="M0 560 Q280 430 560 510 T1120 445 T1440 490 L1440 620 L0 620 Z" fill="#131d29" opacity="0.95"/>
+      <!-- Lake surface & soft reflections -->
+      <rect y="585" width="1440" height="315" fill="url(#lakeD)"/>
+      <ellipse cx="720" cy="635" rx="420" ry="38" fill="#526b82" opacity="0.16"/>
+      <!-- Minimal modern glass balcony rail in foreground -->
+      <rect y="705" width="1440" height="195" fill="url(#glassRailD)"/>
+      <line x1="0" y1="705" x2="1440" y2="705" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+      <line x1="0" y1="712" x2="1440" y2="712" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+      <line x1="360" y1="705" x2="360" y2="900" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+      <line x1="1080" y1="705" x2="1080" y2="900" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    </svg>
+
+    <!-- Light Overcast Misty Scene -->
+    <svg class="scenic-svg scenic-light" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c9d7e3"/>
+          <stop offset="50%" stop-color="#e3ebf2"/>
+          <stop offset="100%" stop-color="#b9cad8"/>
+        </linearGradient>
+        <radialGradient id="mistL" cx="50%" cy="38%" r="55%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#c7d6e4" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lakeL" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9cb2c5"/>
+          <stop offset="60%" stop-color="#879fb5"/>
+          <stop offset="100%" stop-color="#768fa6"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyL)"/>
+      <rect width="1440" height="900" fill="url(#mistL)"/>
+      <path d="M0 520 Q210 380 420 465 T890 430 T1440 350 L1440 600 L0 600 Z" fill="#99afc2" opacity="0.7"/>
+      <path d="M0 560 Q280 430 560 510 T1120 445 T1440 490 L1440 620 L0 620 Z" fill="#7d95aa" opacity="0.78"/>
+      <rect y="585" width="1440" height="315" fill="url(#lakeL)"/>
+      <ellipse cx="720" cy="635" rx="450" ry="40" fill="#ffffff" opacity="0.28"/>
+      <rect y="705" width="1440" height="195" fill="rgba(255,255,255,0.16)"/>
+      <line x1="0" y1="705" x2="1440" y2="705" stroke="rgba(255,255,255,0.72)" stroke-width="2.5"/>
+      <line x1="360" y1="705" x2="360" y2="900" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
+      <line x1="1080" y1="705" x2="1080" y2="900" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- Liquid-Glass Ripple Wave Overlay -->
+  <canvas id="rippleCanvas"></canvas>
+
+  <main class="stage">
+    <section id="glassCard" class="glass-card" aria-label="Authentication">
+      <!-- Top Bar: Brand + Theme Toggle -->
+      <div class="card-top">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <polygon points="12 2 21 11 12 22 3 11 12 2"/>
+              <line x1="12" y1="2" x2="12" y2="22"/>
+            </svg>
+          </span>
+          <span>Kite</span>
+        </div>
+        <button id="themeBtn" class="icon-circle-btn" type="button" title="Toggle Light / Dark Glass" aria-label="Toggle Light or Dark mode">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- AUTH FORM VIEW -->
+      <div id="authView">
+        <div class="heading-block">
+          <h1 id="formTitle">Welcome back</h1>
+          <p id="formSubtitle">Enter your credentials to continue.</p>
+        </div>
+
+        <!-- Draggable Segmented Pill Tabs -->
+        <div class="tabs-shell">
+          <div id="tabsTrack" class="tabs-track" role="tablist" aria-label="Authentication mode">
+            <div id="tabCapsule" class="tab-capsule"></div>
+            <button id="tabSignin" class="tab-btn active" type="button" role="tab" aria-selected="true">Sign in</button>
+            <button id="tabSignup" class="tab-btn" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+        </div>
+
+        <form id="authForm" novalidate>
+          <!-- Email -->
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="emailInput">Email</label>
+            </div>
+            <div class="input-row">
+              <div class="pill-input-wrap">
+                <input id="emailInput" class="pill-input" type="email" value="a@gmail.com" placeholder="you@company.com" autocomplete="email" required />
+              </div>
+              <button id="clearEmailBtn" class="clear-circle-btn" type="button" title="Clear email" aria-label="Clear email">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div id="passwordBlock" class="field password-block">
+            <div class="field-header">
+              <label class="field-label" for="passwordInput">Password</label>
+              <button id="forgotBtn" class="field-link" type="button">Forgot password?</button>
+            </div>
+            <div class="pill-input-wrap">
+              <input id="passwordInput" class="pill-input has-icon" type="password" value="••••••••••••" placeholder="Enter your password" autocomplete="current-password" />
+              <button id="eyeBtn" class="input-inline-btn" type="button" title="Show/Hide password" aria-label="Toggle password visibility">
+                <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Create Account Extra Fields -->
+          <div id="signupExtra" class="signup-extra">
+            <div class="strength-row">
+              <span>Password strength</span>
+              <strong id="strengthLabel" style="color:var(--accent)">Fair</strong>
+            </div>
+            <div class="strength-bars" aria-hidden="true">
+              <span class="strength-seg" id="seg1"></span>
+              <span class="strength-seg" id="seg2"></span>
+              <span class="strength-seg" id="seg3"></span>
+              <span class="strength-seg" id="seg4"></span>
+            </div>
+            <div class="field">
+              <div class="field-header">
+                <label class="field-label" for="confirmInput">Confirm password</label>
+              </div>
+              <div class="pill-input-wrap">
+                <input id="confirmInput" class="pill-input" type="password" placeholder="Re-enter your password" autocomplete="new-password" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Options Row -->
+          <div class="options-row">
+            <label class="remember-label">
+              <input id="rememberCheck" class="custom-check" type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+            <div class="sso-wrap" id="ssoLabel">
+              <span>Enterprise SSO</span>
+              <button id="ssoSwitch" class="sso-switch" type="button" role="switch" aria-checked="false" aria-label="Enterprise SSO"></button>
+            </div>
+          </div>
+
+          <!-- Split Morphing Primary CTA -->
+          <div id="ctaRow" class="cta-row">
+            <button id="ctaPill" class="cta-pill" type="submit">
+              <span id="ctaText">Sign in</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <button id="ctaArrow" class="cta-arrow" type="submit" aria-label="Submit">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- OAuth Divider & Buttons -->
+        <div class="divider">or continue with</div>
+        <div class="oauth-grid">
+          <button class="oauth-btn" type="button" onclick="simulateOAuth('GitHub')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/>
+            </svg>
+            <span>GitHub</span>
+          </button>
+          <button class="oauth-btn" type="button" onclick="simulateOAuth('Google')">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 5.04c1.66 0 3.15.57 4.33 1.69l3.24-3.24C17.6 1.67 15.04.6 12 .6 7.31.6 3.26 3.29 1.29 7.21l3.77 2.93C5.95 7.42 8.73 5.04 12 5.04z"/>
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.7 2.87c2.16-1.99 3.72-4.92 3.72-8.69z"/>
+              <path fill="#FBBC05" d="M5.06 14.86A6.97 6.97 0 0 1 4.68 12c0-.99.17-1.95.38-2.86L1.29 6.21A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.29 5.39l3.77-2.53z"/>
+              <path fill="#34A853" d="M12 23.4c3.24 0 5.95-1.08 7.93-2.91l-3.7-2.87c-1.08.72-2.45 1.16-4.23 1.16-3.27 0-6.05-2.38-6.94-5.5l-3.77 2.53C3.26 20.71 7.31 23.4 12 23.4z"/>
+            </svg>
+            <span>Google</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- POST-LOGIN SUCCESS VIEW -->
+      <div id="successView" class="view-hidden">
+        <div class="success-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <div class="heading-block" style="margin-bottom:0">
+          <h1>You're signed in</h1>
+          <p id="successEmail">Simulated preview for a@gmail.com</p>
+        </div>
+
+        <div class="meta-box">
+          <div class="meta-row">
+            <span class="meta-key">Method</span>
+            <span class="meta-val" id="successMethod">Email &amp; password</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Status</span>
+            <span class="meta-val"><span class="status-dot"></span>Simulated success</span>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-bottom:4px">
+          <button id="backBtn" class="cta-pill" type="button" style="width:100%">Back to sign in</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let mode = "signin"; // "signin" | "signup"
+    let ssoOn = false;
+    let isLoading = false;
+
+    const tabsTrack = document.getElementById("tabsTrack");
+    const tabCapsule = document.getElementById("tabCapsule");
+    const tabSignin = document.getElementById("tabSignin");
+    const tabSignup = document.getElementById("tabSignup");
+    const formTitle = document.getElementById("formTitle");
+    const formSubtitle = document.getElementById("formSubtitle");
+    const signupExtra = document.getElementById("signupExtra");
+    const ctaRow = document.getElementById("ctaRow");
+    const ctaText = document.getElementById("ctaText");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const passwordBlock = document.getElementById("passwordBlock");
+    const ssoSwitch = document.getElementById("ssoSwitch");
+    const authView = document.getElementById("authView");
+    const successView = document.getElementById("successView");
+    const glassCard = document.getElementById("glassCard");
+
+    function setMode(next) {
+      mode = next;
+      const isSignup = mode === "signup";
+      tabSignin.classList.toggle("active", !isSignup);
+      tabSignup.classList.toggle("active", isSignup);
+      tabSignin.setAttribute("aria-selected", String(!isSignup));
+      tabSignup.setAttribute("aria-selected", String(isSignup));
+      tabCapsule.style.transform = isSignup ? "translateX(100%)" : "translateX(0%)";
+      formTitle.textContent = isSignup ? "Create account" : "Welcome back";
+      formSubtitle.textContent = isSignup
+        ? "Set up your workspace credentials."
+        : "Enter your credentials to continue.";
+      signupExtra.classList.toggle("open", isSignup && !ssoOn);
+      document.getElementById("forgotBtn").style.visibility = isSignup ? "hidden" : "visible";
+      updateCtaLabel();
+    }
+
+    function updateCtaLabel() {
+      if (isLoading) {
+        ctaText.textContent = mode === "signup" ? "Creating..." : "Signing in...";
+      } else if (ssoOn) {
+        ctaText.textContent = "Continue with SSO";
+      } else {
+        ctaText.textContent = mode === "signup" ? "Create account" : "Sign in";
+      }
+    }
+
+    tabSignin.addEventListener("click", () => setMode("signin"));
+    tabSignup.addEventListener("click", () => setMode("signup"));
+
+    // Pointer-draggable segmented glass capsule
+    let dragging = false;
+    let startX = 0;
+    let trackW = 0;
+    let startOffset = 0;
+
+    tabsTrack.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      trackW = tabsTrack.clientWidth - 8;
+      startX = e.clientX;
+      startOffset = mode === "signup" ? trackW / 2 : 0;
+      tabCapsule.classList.add("dragging");
+      tabsTrack.setPointerCapture(e.pointerId);
+    });
+    tabsTrack.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const half = trackW / 2;
+      const dx = e.clientX - startX;
+      const clamped = Math.max(0, Math.min(half, startOffset + dx));
+      tabCapsule.style.transform = `translateX(${clamped}px)`;
+    });
+    tabsTrack.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      tabCapsule.classList.remove("dragging");
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 10) {
+        const half = trackW / 2;
+        const finalPos = Math.max(0, Math.min(half, startOffset + dx));
+        setMode(finalPos > half / 2 ? "signup" : "signin");
+      } else {
+        const rect = tabsTrack.getBoundingClientRect();
+        setMode(e.clientX - rect.left > rect.width / 2 ? "signup" : "signin");
+      }
+    });
+
+    // Clear email button
+    document.getElementById("clearEmailBtn").addEventListener("click", () => {
+      emailInput.value = "";
+      emailInput.focus();
+    });
+
+    // Password visibility toggle
+    document.getElementById("eyeBtn").addEventListener("click", () => {
+      const hidden = passwordInput.type === "password";
+      passwordInput.type = hidden ? "text" : "password";
+      document.getElementById("eyeIcon").innerHTML = hidden
+        ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.8 18.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a18.8 18.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+        : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>';
+    });
+
+    // Password strength meter
+    function updateStrength() {
+      const v = passwordInput.value || "";
+      let score = 0;
+      if (v.length >= 6) score++;
+      if (v.length >= 10) score++;
+      if (/[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const labels = ["Weak", "Weak", "Fair", "Good", "Strong"];
+      const colors = ["#ef4444", "#f97316", "#f59e0b", "#38bdf8", "#34d399"];
+      document.getElementById("strengthLabel").textContent = labels[score];
+      document.getElementById("strengthLabel").style.color = colors[score];
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("seg" + i).style.background = i <= score ? colors[score] : "var(--glass-pill-border)";
+      }
+    }
+    passwordInput.addEventListener("input", updateStrength);
+    updateStrength();
+
+    // Enterprise SSO switch
+    function toggleSso() {
+      ssoOn = !ssoOn;
+      ssoSwitch.classList.toggle("on", ssoOn);
+      ssoSwitch.setAttribute("aria-checked", String(ssoOn));
+      passwordBlock.classList.toggle("sso-hidden", ssoOn);
+      signupExtra.classList.toggle("open", mode === "signup" && !ssoOn);
+      updateCtaLabel();
+    }
+    document.getElementById("ssoLabel").addEventListener("click", toggleSso);
+
+    // Theme toggle (Dark Dusk <-> Light Misty Glass)
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-mode");
+      document.getElementById("themeIcon").innerHTML = isLight
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    });
+
+    // Radial Liquid-Glass Ripple Wave Animation
+    const canvas = document.getElementById("rippleCanvas");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function triggerLiquidRipple(onMidpoint) {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const maxR = Math.hypot(cx, cy) * 1.15;
+      const start = performance.now();
+      const duration = 820;
+      let switched = false;
+      glassCard.classList.add("rippling");
+
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        const r = ease * maxR;
+        const alpha = (1 - t) * 0.42;
+        const isLight = document.body.classList.contains("light-mode");
+
+        for (let i = 0; i < 3; i++) {
+          const ringR = Math.max(0, r - i * 38);
+          if (ringR <= 0) continue;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+          ctx.strokeStyle = isLight
+            ? `rgba(255, 255, 255, ${alpha * (1 - i * 0.28)})`
+            : `rgba(186, 230, 253, ${alpha * (1 - i * 0.28)})`;
+          ctx.lineWidth = Math.max(1.5, 22 * (1 - t) - i * 4);
+          ctx.stroke();
+        }
+
+        if (t >= 0.45 && !switched) {
+          switched = true;
+          glassCard.classList.remove("rippling");
+          if (onMidpoint) onMidpoint();
+        }
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Submit flow
+    function runAuth(methodLabel) {
+      if (isLoading) return;
+      isLoading = true;
+      ctaRow.classList.add("loading");
+      updateCtaLabel();
+      const email = (emailInput.value || "").trim() || "user@example.com";
+
+      setTimeout(() => {
+        triggerLiquidRipple(() => {
+          isLoading = false;
+          ctaRow.classList.remove("loading");
+          updateCtaLabel();
+          document.getElementById("successEmail").textContent = `Simulated preview for ${email}`;
+          document.getElementById("successMethod").textContent = methodLabel;
+          authView.classList.add("view-hidden");
+          successView.classList.remove("view-hidden");
+        });
+      }, 900);
+    }
+
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const method = ssoOn
+        ? "Enterprise SSO"
+        : (mode === "signup" ? "New account (Email & password)" : "Email & password");
+      runAuth(method);
+    });
+
+    window.simulateOAuth = (provider) => runAuth(`OAuth · ${provider}`);
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      successView.classList.add("view-hidden");
+      authView.classList.remove("view-hidden");
+    });
+
+    document.getElementById("forgotBtn").addEventListener("click", () => {
+      formSubtitle.textContent = "Password reset link simulated for " + ((emailInput.value || "your email").trim()) + ".";
+    });
+  </script>
+</body>
+</html>
