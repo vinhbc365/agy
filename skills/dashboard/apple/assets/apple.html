@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tham khảo: Apple Liquid Glass Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Apple Light Glass (Default) */
+    body {
+      --bg: #f3f5fa;
+      --text-1: #1d1d1f;
+      --text-2: #424245;
+      --text-3: #6e6e73;
+      --glass: rgba(255, 255, 255, 0.66);
+      --glass-strong: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --glass-edge: rgba(15, 23, 42, 0.06);
+      --glass-shadow: 0 16px 40px rgba(15, 23, 42, 0.075), 0 2px 8px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --hover: rgba(15, 23, 42, 0.045);
+      --glide: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 249, 255, 0.78) 100%);
+      --glide-border: rgba(15, 23, 42, 0.07);
+      --glide-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+      --input-bg: rgba(255, 255, 255, 0.74);
+      --divider: rgba(15, 23, 42, 0.08);
+      --track: rgba(15, 23, 42, 0.07);
+      --blue: #0071e3;
+      --green: #248a3d;
+      --indigo: #5856d6;
+      --purple: #8944ab;
+      --orange: #c93400;
+      --red: #d70015;
+      background: var(--bg);
+      color: var(--text-1);
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+
+    /* Dark Glass Mode */
+    body.dark-mode {
+      --bg: #070b14;
+      --text-1: #f5f5f7;
+      --text-2: #cbd5e1;
+      --text-3: #8e9aaf;
+      --glass: rgba(255, 255, 255, 0.065);
+      --glass-strong: rgba(17, 24, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-edge: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --hover: rgba(255, 255, 255, 0.08);
+      --glide: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
+      --glide-border: rgba(255, 255, 255, 0.22);
+      --glide-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      --input-bg: rgba(255, 255, 255, 0.07);
+      --divider: rgba(255, 255, 255, 0.1);
+      --track: rgba(255, 255, 255, 0.09);
+      --blue: #2997ff;
+      --green: #30d158;
+      --indigo: #7d7aff;
+      --purple: #bf5af2;
+      --orange: #ff9f0a;
+      --red: #ff453a;
+    }
+
+    /* Ambient Pastel / Aurora Mesh Glows */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(115px);
+      opacity: 0.34;
+      transition: opacity 0.4s ease, background 0.4s ease;
+    }
+    body.dark-mode .orb { opacity: 0.28; }
+    .orb-1 { width: 520px; height: 520px; top: -160px; left: -100px; background: #38bdf8; }
+    .orb-2 { width: 480px; height: 480px; top: 8%; right: -120px; background: #a78bfa; }
+    .orb-3 { width: 460px; height: 460px; bottom: -160px; left: 32%; background: #34d399; opacity: 0.24; }
+    .orb-4 { width: 340px; height: 340px; bottom: 12%; right: 22%; background: #fb7185; opacity: 0.16; }
+
+    .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    /* Glass Surface Helper */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: saturate(200%) blur(32px);
+      -webkit-backdrop-filter: saturate(200%) blur(32px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    /* Floating Liquid Glass Left Sidebar */
+    .glass-sidebar {
+      position: sticky;
+      top: 16px;
+      height: calc(100vh - 32px);
+      width: 262px;
+      flex-shrink: 0;
+      border-radius: 28px;
+      background: var(--glass-strong);
+      backdrop-filter: saturate(200%) blur(34px);
+      -webkit-backdrop-filter: saturate(200%) blur(34px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.34s cubic-bezier(.22, 1, .36, 1), border-radius 0.34s cubic-bezier(.22, 1, .36, 1), padding 0.3s ease;
+    }
+    .glass-sidebar.collapsed {
+      width: 72px;
+      border-radius: 36px;
+      padding: 14px 10px;
+    }
+
+    .sb-collapse-btn {
+      position: absolute;
+      top: 22px;
+      right: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #1d1d1f;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 5px 15px rgba(15, 23, 42, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 25;
+      transition: transform 0.22s ease;
+    }
+    .sb-collapse-btn:hover { transform: scale(1.1); }
+    .glass-sidebar.collapsed .sb-collapse-btn svg { transform: rotate(180deg); }
+
+    .sb-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 2px 4px;
+    }
+    .sb-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #38bdf8 0%, #0071e3 52%, #8944ab 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 113, 227, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.55s cubic-bezier(.22, 1, .36, 1);
+    }
+    .sb-logo.spin { transform: rotate(360deg) scale(1.06); }
+    .sb-brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .sb-brand-sub { font-size: 11.5px; color: var(--text-3); margin-top: 1px; }
+
+    /* Search Pill */
+    .sb-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-edge);
+      margin-top: 14px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .sb-search:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+    .sb-search input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text-1);
+      font-size: 13px;
+    }
+    .sb-search input::placeholder { color: var(--text-3); }
+    .sb-kbd {
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--glass-edge);
+      color: var(--text-3);
+      flex-shrink: 0;
+    }
+
+    /* Scrollable Nav + Gliding Pill */
+    .sb-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      margin-top: 12px;
+      padding-right: 2px;
+    }
+    .sb-scroll::-webkit-scrollbar { width: 4px; }
+    .sb-scroll::-webkit-scrollbar-thumb { background: var(--glass-edge); border-radius: 99px; }
+
+    .sb-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      padding: 8px 12px 5px;
+    }
+
+    .sb-nav-wrap { position: relative; }
+    .sb-glide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--glide);
+      border: 1px solid var(--glide-border);
+      box-shadow: var(--glide-shadow);
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1);
+      z-index: 0;
+    }
+    .nav-item {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+    .nav-item:hover, .nav-item.active { color: var(--text-1); font-weight: 600; }
+    .pill-cnt {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--hover);
+      color: var(--text-2);
+    }
+    .pill-red {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(215, 0, 21, 0.13);
+      color: var(--red);
+    }
+
+    /* Collapsible Tree */
+    .tree-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .tree-trigger:hover { background: var(--hover); color: var(--text-1); }
+    .tree-list {
+      margin-left: 19px;
+      padding-left: 11px;
+      border-left: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tree-item {
+      border: 0;
+      background: transparent;
+      border-radius: 9px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      cursor: pointer;
+      text-align: left;
+    }
+    .tree-item:hover { background: var(--hover); color: var(--text-1); }
+    .tree-item.selected {
+      background: rgba(0, 113, 227, 0.12);
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+
+    /* Sidebar Footer */
+    .sb-footer {
+      border-top: 1px solid var(--divider);
+      padding-top: 11px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sb-footer-row { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+    .apple-switch {
+      width: 44px;
+      height: 25px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(120, 120, 128, 0.28);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.24s ease;
+      flex-shrink: 0;
+    }
+    .apple-switch::after {
+      content: "";
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      transition: transform 0.24s cubic-bezier(.22, 1, .36, 1);
+    }
+    .apple-switch.on { background: var(--blue); }
+    .apple-switch.on::after { transform: translateX(19px); }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 16px;
+      background: var(--hover);
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0071e3, #5856d6);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Collapsed Rail */
+    .glass-sidebar.collapsed .hide-collapsed { display: none !important; }
+    .glass-sidebar.collapsed .sb-header,
+    .glass-sidebar.collapsed .sb-footer-row,
+    .glass-sidebar.collapsed .profile-pill { justify-content: center; padding-left: 0; padding-right: 0; }
+    .glass-sidebar.collapsed .sb-search { justify-content: center; width: 46px; height: 42px; padding: 0; margin: 14px auto 0; cursor: pointer; }
+    .glass-sidebar.collapsed .nav-item { justify-content: center; width: 46px; height: 44px; padding: 0; margin: 0 auto; }
+    .glass-sidebar.collapsed .sb-glide { width: 46px; height: 44px; left: 50%; margin-left: -23px; }
+    .glass-sidebar.collapsed [data-tip] { position: relative; }
+    .glass-sidebar.collapsed [data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 58px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-1);
+      box-shadow: var(--glass-shadow);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-bar {
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .top-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.025em; }
+    .top-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--text-3); }
+
+    .seg-control {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--hover);
+      border: 1px solid var(--glass-edge);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .seg-btn.active {
+      background: var(--glass-strong);
+      color: var(--text-1);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+    }
+
+    .btn-apple {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 113, 227, 0.28);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-apple:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-glass {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-edge);
+      background: var(--input-bg);
+      color: var(--text-1);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .btn-glass:hover { background: var(--hover); }
+
+    /* Hero Ring + 2x2 KPI Bento */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: minmax(270px, 1fr) minmax(0, 1.75fr);
+      gap: 16px;
+    }
+    .ring-card {
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .ring-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .ring-box {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-center { position: absolute; text-align: center; }
+    .ring-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .ring-lbl { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+    .ring-stats { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+    .ring-stat-item { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; }
+
+    .kpi-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s cubic-bezier(.22, 1, .36, 1);
+    }
+    .kpi-card:hover { transform: translateY(-3px); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .kpi-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .badge-up {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(36, 138, 61, 0.13);
+      color: var(--green);
+    }
+    .badge-warn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(201, 52, 0, 0.13);
+      color: var(--orange);
+    }
+    .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .kpi-label { font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 4px; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+
+    /* Analytics Row */
+    .analytics-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+      gap: 16px;
+    }
+    .panel {
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-title { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
+    .panel-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+    /* Table Card */
+    .table-card { border-radius: 24px; overflow: hidden; }
+    .table-head-bar {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 11px 18px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      background: var(--hover);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 18px;
+      border-top: 1px solid var(--divider);
+      color: var(--text-1);
+    }
+    tr:hover td { background: var(--hover); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Mobile Chrome */
+    .mobile-topbar, .bottom-nav, .drawer-backdrop { display: none; }
+    @media (max-width: 1120px) {
+      .hero-bento, .analytics-row { grid-template-columns: 1fr; }
+    }
+    /* Medium / Side-Pane Preview (561px - 960px): keep Left Glass Sidebar visible! */
+    @media (max-width: 960px) and (min-width: 561px) {
+      .app-shell { padding: 12px; gap: 14px; }
+      .glass-sidebar { width: 214px; border-radius: 24px; padding: 12px 10px; }
+      .glass-sidebar.collapsed { width: 68px; border-radius: 34px; }
+      .kpi-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* Narrow Mobile (<= 560px): slide-out Left Glass Sidebar drawer + mobile topbar */
+    @media (max-width: 560px) {
+      .app-shell { flex-direction: column; padding: 10px 10px 76px; gap: 12px; }
+      .glass-sidebar {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        bottom: 10px;
+        height: auto;
+        width: 256px;
+        z-index: 60;
+        transform: translateX(-115%);
+        transition: transform 0.3s cubic-bezier(.22, 1, .36, 1);
+      }
+      .glass-sidebar.mobile-open { transform: translateX(0); }
+      .sb-collapse-btn { display: none; }
+      .drawer-backdrop.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.34);
+        backdrop-filter: blur(4px);
+        z-index: 55;
+      }
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: 18px;
+        position: sticky;
+        top: 8px;
+        z-index: 30;
+        width: 100%;
+      }
+      .bottom-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        height: 58px;
+        border-radius: 22px;
+        z-index: 40;
+      }
+      .kpi-2x2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleMobileDrawer(false)"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Topbar -->
+    <div class="mobile-topbar glass">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="btn-glass" style="padding:0 10px" onclick="toggleMobileDrawer(true)" aria-label="Mở sidebar trái">☰</button>
+        <div class="sb-logo" style="width:32px;height:32px;border-radius:10px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:13.5px;font-weight:700">Apple Glass</div>
+          <div style="font-size:11px;color:var(--text-3)">Dashboard tham khảo</div>
+        </div>
+      </div>
+      <button class="btn-glass" onclick="toggleTheme()"><span id="mThemeLbl">☾ Tối</span></button>
+    </div>
+
+    <!-- Floating Liquid Glass Sidebar -->
+    <aside id="sidebar" class="glass-sidebar">
+      <button class="sb-collapse-btn" onclick="toggleCollapse()" title="Thu gọn / mở rộng" aria-label="Thu gọn sidebar">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="sb-header">
+        <div id="sbLogo" class="sb-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        </div>
+        <div class="hide-collapsed">
+          <div class="sb-brand-name">Liquid Glass</div>
+          <div class="sb-brand-sub">Apple Design System</div>
+        </div>
+      </div>
+
+      <div class="sb-search" onclick="focusSearch()" data-tip="Tìm nhanh (⌘K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-3);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" class="hide-collapsed" type="text" placeholder="Tìm dự án, mã..." oninput="renderTable()" />
+        <span class="sb-kbd hide-collapsed">⌘K</span>
+      </div>
+
+      <div class="sb-scroll">
+        <div class="sb-label hide-collapsed">Chính</div>
+        <div id="navWrap" class="sb-nav-wrap">
+          <div id="sbGlide" class="sb-glide" style="transform:translateY(0px)"></div>
+          <button class="nav-item active" data-tip="Tổng quan" onclick="setNav('Tổng quan hệ thống', this)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+            <span class="hide-collapsed">Tổng quan</span>
+            <span class="pill-cnt hide-collapsed mono">8</span>
+          </button>
+          <button class="nav-item" data-tip="Phân tích" onclick="setNav('Phân tích hiệu suất', this)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+            <span class="hide-collapsed">Phân tích</span>
+          </button>
+          <button class="nav-item" data-tip="Dự án" onclick="setNav('Danh mục dự án', this)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="hide-collapsed">Dự án</span>
+            <span class="pill-cnt hide-collapsed mono">14</span>
+          </button>
+          <button class="nav-item" data-tip="Cảnh báo" onclick="filterByStatus('warning', this)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="hide-collapsed">Cần chú ý</span>
+            <span class="pill-red hide-collapsed mono">2</span>
+          </button>
+        </div>
+
+        <div class="hide-collapsed" style="margin-top:14px">
+          <div class="sb-label">Lọc nhanh trạng thái</div>
+          <button class="tree-trigger" onclick="document.getElementById('treeStatus').style.display = document.getElementById('treeStatus').style.display === 'none' ? 'flex' : 'none'">
+            <span>▾</span> Trạng thái dự án
+          </button>
+          <div id="treeStatus" class="tree-list">
+            <button class="tree-item selected" data-st="all" onclick="selectStatus('all')">
+              <span class="dot" style="background:var(--blue)"></span><span style="flex:1">Tất cả</span><span class="mono" style="opacity:.6">6</span>
+            </button>
+            <button class="tree-item" data-st="active" onclick="selectStatus('active')">
+              <span class="dot" style="background:var(--green)"></span><span style="flex:1">Hoạt động tốt</span><span class="mono" style="opacity:.6">3</span>
+            </button>
+            <button class="tree-item" data-st="progress" onclick="selectStatus('progress')">
+              <span class="dot" style="background:var(--indigo)"></span><span style="flex:1">Đang triển khai</span><span class="mono" style="opacity:.6">1</span>
+            </button>
+            <button class="tree-item" data-st="warning" onclick="selectStatus('warning')">
+              <span class="dot" style="background:var(--orange)"></span><span style="flex:1">Cần chú ý</span><span class="mono" style="opacity:.6">2</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-footer">
+        <div class="sb-footer-row" data-tip="Chuyển Sáng / Tối">
+          <span class="hide-collapsed" style="font-size:12.5px;color:var(--text-2);font-weight:500" id="themeLbl">Apple Light Glass</span>
+          <button id="themeSwitch" class="apple-switch" onclick="toggleTheme()" aria-label="Chuyển Dark Glass"></button>
+        </div>
+        <div class="profile-pill">
+          <div class="avatar">VS</div>
+          <div class="hide-collapsed" style="min-width:0">
+            <div style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">vinhstack</div>
+            <div style="font-size:11px;color:var(--text-3)">Workspace Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="top-bar glass">
+        <div>
+          <h1 id="pageTitle" class="top-title">Tổng quan hệ thống</h1>
+          <p class="top-sub">Mẫu tham khảo Apple Liquid Glass — thử chuyển Light/Dark Glass, thu gọn sidebar `72px` hoặc bấm lọc trạng thái.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="seg-control">
+            <button class="seg-btn" onclick="setRange('7d', this)">7 ngày</button>
+            <button class="seg-btn active" onclick="setRange('30d', this)">30 ngày</button>
+            <button class="seg-btn" onclick="setRange('q', this)">Quý này</button>
+          </div>
+          <button class="btn-glass" onclick="toggleTheme()"><span id="topThemeLbl">☾ Dark Glass</span></button>
+          <button class="btn-apple" onclick="alert('Mẫu tham khảo Apple Liquid Glass — sẵn sàng tùy biến theo dự án thật của bạn!')">＋ Tạo mới</button>
+        </div>
+      </header>
+
+      <!-- Hero Rings + 2x2 KPI Bento -->
+      <section class="hero-bento">
+        <div class="ring-card glass">
+          <div>
+            <div class="panel-title">Tiến độ mục tiêu</div>
+            <div class="panel-sub" id="ringSubtitle">Hiệu suất tổng thể 30 ngày qua</div>
+          </div>
+          <div class="ring-row">
+            <div class="ring-box">
+              <svg width="132" height="132" viewBox="0 0 132 132" style="transform:rotate(-90deg)">
+                <circle cx="66" cy="66" r="54" fill="none" stroke="var(--track)" stroke-width="11"/>
+                <circle id="ringOuter" cx="66" cy="66" r="54" fill="none" stroke="var(--blue)" stroke-width="11" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="54.3" style="transition:stroke-dashoffset 0.7s cubic-bezier(.22,1,.36,1)"/>
+                <circle cx="66" cy="66" r="39" fill="none" stroke="var(--track)" stroke-width="9"/>
+                <circle id="ringInner" cx="66" cy="66" r="39" fill="none" stroke="var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="245.0" stroke-dashoffset="31.8" style="transition:stroke-dashoffset 0.7s cubic-bezier(.22,1,.36,1)"/>
+              </svg>
+              <div class="ring-center">
+                <div id="ringPct" class="ring-val mono">84%</div>
+                <div class="ring-lbl">hoàn thành</div>
+              </div>
+            </div>
+            <div class="ring-stats">
+              <div class="ring-stat-item"><span style="color:var(--text-2);display:flex;align-items:center;gap:6px"><i class="dot" style="background:var(--blue)"></i>Kế hoạch</span><strong id="rPlan" class="mono">84%</strong></div>
+              <div class="ring-stat-item"><span style="color:var(--text-2);display:flex;align-items:center;gap:6px"><i class="dot" style="background:var(--green)"></i>Đúng hạn</span><strong id="rOnTime" class="mono">93%</strong></div>
+              <div class="ring-stat-item"><span style="color:var(--text-2);display:flex;align-items:center;gap:6px"><i class="dot" style="background:var(--purple)"></i>SLA uptime</span><strong class="mono">99.95%</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-2x2">
+          <div class="kpi-card glass">
+            <div class="kpi-top">
+              <div class="kpi-ico" style="background:rgba(0,113,227,0.12);color:var(--blue)">📈</div>
+              <span id="k1Trend" class="badge-up mono">+18.4%</span>
+            </div>
+            <div>
+              <div id="k1Val" class="kpi-val mono">1.284</div>
+              <div class="kpi-label">Khách hàng hoạt động</div>
+              <div class="kpi-sub">Tăng đều qua từng tuần</div>
+            </div>
+          </div>
+
+          <div class="kpi-card glass">
+            <div class="kpi-top">
+              <div class="kpi-ico" style="background:rgba(36,138,61,0.12);color:var(--green)">💎</div>
+              <span id="k2Trend" class="badge-up mono">+12.1%</span>
+            </div>
+            <div>
+              <div id="k2Val" class="kpi-val mono">486M ₫</div>
+              <div class="kpi-label">Giá trị vận hành</div>
+              <div class="kpi-sub">Đạt 91% chỉ tiêu tháng</div>
+            </div>
+          </div>
+
+          <div class="kpi-card glass">
+            <div class="kpi-top">
+              <div class="kpi-ico" style="background:rgba(88,86,214,0.12);color:var(--indigo)">⚡</div>
+              <span id="k3Trend" class="badge-up mono">-14ms</span>
+            </div>
+            <div>
+              <div id="k3Val" class="kpi-val mono">118 ms</div>
+              <div class="kpi-label">Độ trễ trung bình</div>
+              <div class="kpi-sub">P95 toàn hệ thống</div>
+            </div>
+          </div>
+
+          <div class="kpi-card glass">
+            <div class="kpi-top">
+              <div class="kpi-ico" style="background:rgba(201,52,0,0.12);color:var(--orange)">🔔</div>
+              <span id="k4Trend" class="badge-warn mono">2 mục</span>
+            </div>
+            <div>
+              <div id="k4Val" class="kpi-val mono">98.7%</div>
+              <div class="kpi-label">Tỷ lệ hoàn tất SLA</div>
+              <div class="kpi-sub">2 cảnh báo chờ xử lý</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Charts Row -->
+      <section class="analytics-row">
+        <div class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Lưu lượng & hiệu suất theo thời gian</h2>
+              <div class="panel-sub" id="chartSub">Dữ liệu tổng hợp 30 ngày gần nhất</div>
+            </div>
+            <span class="mono" style="font-size:12px;color:var(--blue);font-weight:600">Live Glass SVG</span>
+          </div>
+          <svg id="trendSvg" viewBox="0 0 600 190" style="width:100%;height:auto;display:block"></svg>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Tỷ trọng theo nhóm</h2>
+              <div class="panel-sub">Phân bổ tài nguyên hiện tại</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center">
+            <div style="position:relative;width:136px;height:136px;display:flex;align-items:center;justify-content:center">
+              <svg width="136" height="136" viewBox="0 0 136 136" style="transform:rotate(-90deg)">
+                <circle cx="68" cy="68" r="50" fill="none" stroke="var(--track)" stroke-width="15"/>
+                <circle cx="68" cy="68" r="50" fill="none" stroke="var(--blue)" stroke-width="15" stroke-dasharray="144 314.16" stroke-dashoffset="0"/>
+                <circle cx="68" cy="68" r="50" fill="none" stroke="var(--indigo)" stroke-width="15" stroke-dasharray="85 314.16" stroke-dashoffset="-144"/>
+                <circle cx="68" cy="68" r="50" fill="none" stroke="var(--green)" stroke-width="15" stroke-dasharray="55 314.16" stroke-dashoffset="-229"/>
+                <circle cx="68" cy="68" r="50" fill="none" stroke="var(--purple)" stroke-width="15" stroke-dasharray="30.16 314.16" stroke-dashoffset="-284"/>
+              </svg>
+              <div style="position:absolute;text-align:center">
+                <div class="mono" style="font-size:20px;font-weight:800">100%</div>
+                <div style="font-size:10.5px;color:var(--text-3)">4 nhóm</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:140px;display:flex;flex-direction:column;gap:9px;font-size:12.5px">
+              <div style="display:flex;justify-content:space-between"><span><i class="dot" style="display:inline-block;background:var(--blue);margin-right:7px"></i>Web & Portal</span><strong class="mono">46%</strong></div>
+              <div style="display:flex;justify-content:space-between"><span><i class="dot" style="display:inline-block;background:var(--indigo);margin-right:7px"></i>Apps Script</span><strong class="mono">27%</strong></div>
+              <div style="display:flex;justify-content:space-between"><span><i class="dot" style="display:inline-block;background:var(--green);margin-right:7px"></i>Docker Stack</span><strong class="mono">18%</strong></div>
+              <div style="display:flex;justify-content:space-between"><span><i class="dot" style="display:inline-block;background:var(--purple);margin-right:7px"></i>AI Agents</span><strong class="mono">9%</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Glass Data Table -->
+      <section class="table-card glass">
+        <div class="table-head-bar">
+          <div>
+            <h2 class="panel-title">Danh sách dịch vụ & dự án</h2>
+            <div class="panel-sub" id="tableSub">Hiển thị 6 / 6 mục</div>
+          </div>
+          <button id="resetBtn" class="btn-glass" style="display:none" onclick="resetFilter()">Xóa bộ lọc</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Tên dịch vụ / Dự án</th>
+                <th>Phân loại</th>
+                <th>Hiệu suất</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav glass" style="font-size:11px;font-weight:600">
+      <button onclick="selectStatus('all')" style="border:0;background:transparent;color:var(--blue);cursor:pointer">📊 Tổng quan</button>
+      <button onclick="selectStatus('active')" style="border:0;background:transparent;color:var(--text-2);cursor:pointer">✅ Hoạt động</button>
+      <button onclick="selectStatus('warning')" style="border:0;background:transparent;color:var(--text-2);cursor:pointer">🔔 Cảnh báo</button>
+      <button onclick="toggleTheme()" style="border:0;background:transparent;color:var(--text-2);cursor:pointer">🌗 Sáng/Tối</button>
+    </nav>
+  </div>
+
+  <script>
+    const ROWS = [
+      { id: "AGY-01", name: "Cổng thống kê khách hàng", cat: "Apps Script", perf: "99.9%", st: "active", stText: "Hoạt động tốt" },
+      { id: "AGY-02", name: "OpenList Cloud Gateway", cat: "Docker Stack", perf: "99.8%", st: "active", stText: "Hoạt động tốt" },
+      { id: "AGY-03", name: "Beszel Host Telemetry", cat: "Docker Stack", perf: "100%", st: "active", stText: "Hoạt động tốt" },
+      { id: "AGY-04", name: "Glassy UI Kit v24", cat: "Web & Portal", perf: "78%", st: "progress", stText: "Đang triển khai" },
+      { id: "AGY-05", name: "Drive Sync Quota Monitor", cat: "AI Agents", perf: "Cần xem", st: "warning", stText: "Cần chú ý" },
+      { id: "AGY-06", name: "SSL Cert Renewal Check", cat: "Web & Portal", perf: "12 ngày", st: "warning", stText: "Cần chú ý" }
+    ];
+
+    const RANGES = {
+      "7d": { sub: "7 ngày gần nhất", pct: 76, onTime: 91, k1: "342", t1: "+9.2%", k2: "118M ₫", t2: "+6.4%", k3: "112 ms", t3: "-8ms", k4: "99.1%", labels: ["T2","T3","T4","T5","T6","T7","CN"], pts: [42, 58, 52, 70, 82, 75, 88] },
+      "30d": { sub: "30 ngày gần nhất", pct: 84, onTime: 93, k1: "1.284", t1: "+18.4%", k2: "486M ₫", t2: "+12.1%", k3: "118 ms", t3: "-14ms", k4: "98.7%", labels: ["Tuần 1","Tuần 2","Tuần 3","Tuần 4","Tuần 5"], pts: [48, 62, 59, 78, 91] },
+      "q": { sub: "Quý hiện tại", pct: 92, onTime: 96, k1: "3.910", t1: "+27.0%", k2: "1.42B ₫", t2: "+21.8%", k3: "109 ms", t3: "-22ms", k4: "99.4%", labels: ["Thg 10","Thg 11","Thg 12","Thg 1"], pts: [54, 71, 83, 95] }
+    };
+
+    let currentStatus = "all";
+
+    function setRange(key, btn) {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const d = RANGES[key];
+      document.getElementById("ringSubtitle").textContent = "Hiệu suất tổng thể " + d.sub;
+      document.getElementById("chartSub").textContent = "Dữ liệu tổng hợp " + d.sub;
+      document.getElementById("ringPct").textContent = d.pct + "%";
+      document.getElementById("rPlan").textContent = d.pct + "%";
+      document.getElementById("rOnTime").textContent = d.onTime + "%";
+      document.getElementById("ringOuter").style.strokeDashoffset = (339.3 * (1 - d.pct / 100)).toFixed(1);
+      document.getElementById("ringInner").style.strokeDashoffset = (245.0 * (1 - d.onTime / 100)).toFixed(1);
+      document.getElementById("k1Val").textContent = d.k1;
+      document.getElementById("k1Trend").textContent = d.t1;
+      document.getElementById("k2Val").textContent = d.k2;
+      document.getElementById("k2Trend").textContent = d.t2;
+      document.getElementById("k3Val").textContent = d.k3;
+      document.getElementById("k3Trend").textContent = d.t3;
+      document.getElementById("k4Val").textContent = d.k4;
+      drawChart(d);
+    }
+
+    function drawChart(d) {
+      const svg = document.getElementById("trendSvg");
+      const W = 600, H = 190, pL = 34, pR = 20, pT = 16, pB = 28;
+      const step = (W - pL - pR) / (d.pts.length - 1);
+      const y = v => pT + (1 - v / 100) * (H - pT - pB);
+      const coords = d.pts.map((v, i) => [pL + i * step, y(v)]);
+      const line = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+      const area = `${line} L${coords[coords.length - 1][0].toFixed(1)},${H - pB} L${coords[0][0].toFixed(1)},${H - pB} Z`;
+
+      let grid = "";
+      [25, 50, 75, 100].forEach(v => {
+        const yy = y(v).toFixed(1);
+        grid += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="var(--divider)" stroke-dasharray="4 4"/>
+                 <text x="4" y="${Number(yy) + 4}" font-size="11" fill="var(--text-3)">${v}</text>`;
+      });
+      const bars = coords.map((c, i) => `<rect x="${(c[0] - 11).toFixed(1)}" y="${c[1].toFixed(1)}" width="22" height="${(H - pB - c[1]).toFixed(1)}" rx="6" fill="var(--blue)" opacity="0.14"/>`).join("");
+      const dots = coords.map((c, i) => `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="4.5" fill="var(--glass-strong)" stroke="var(--blue)" stroke-width="2.5"><title>${d.labels[i]}: ${d.pts[i]}</title></circle>`).join("");
+      const labels = d.labels.map((lb, i) => `<text x="${(pL + i * step).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--text-3)">${lb}</text>`).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="appleArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--blue)" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="var(--blue)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${grid}${bars}
+        <path d="${area}" fill="url(#appleArea)"/>
+        <path d="${line}" fill="none" stroke="var(--blue)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}${labels}
+      `;
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const list = ROWS.filter(r => {
+        if (currentStatus !== "all" && r.st !== currentStatus) return false;
+        if (q && !(r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById("tableSub").textContent = `Hiển thị ${list.length} / ${ROWS.length} mục`;
+      document.getElementById("resetBtn").style.display = (currentStatus !== "all" || q) ? "inline-flex" : "none";
+
+      const stStyle = {
+        active: "background:rgba(36,138,61,0.13);color:var(--green)",
+        progress: "background:rgba(88,86,214,0.13);color:var(--indigo)",
+        warning: "background:rgba(201,52,0,0.13);color:var(--orange)"
+      };
+      const dotColor = { active: "var(--green)", progress: "var(--indigo)", warning: "var(--orange)" };
+
+      document.getElementById("tableBody").innerHTML = list.length ? list.map(r => `
+        <tr>
+          <td class="mono" style="color:var(--text-3);font-weight:600">${r.id}</td>
+          <td style="font-weight:600">${r.name}</td>
+          <td style="color:var(--text-2)">${r.cat}</td>
+          <td class="mono" style="font-weight:600">${r.perf}</td>
+          <td><span class="status-pill" style="${stStyle[r.st]}"><i class="dot" style="background:${dotColor[r.st]}"></i>${r.stText}</span></td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:24px">Không có mục nào khớp bộ lọc.</td></tr>`;
+    }
+
+    function selectStatus(st) {
+      currentStatus = st;
+      document.querySelectorAll(".tree-item").forEach(el => el.classList.toggle("selected", el.dataset.st === st));
+      renderTable();
+    }
+    function filterByStatus(st, btn) {
+      setNav("Mục cần chú ý", btn);
+      selectStatus(st);
+    }
+    function resetFilter() {
+      document.getElementById("searchInput").value = "";
+      selectStatus("all");
+    }
+
+    function moveGlide(el) {
+      const g = document.getElementById("sbGlide");
+      if (el && g) g.style.transform = `translateY(${el.offsetTop}px)`;
+    }
+    function setNav(title, btn) {
+      document.getElementById("pageTitle").textContent = title;
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      if (btn) { btn.classList.add("active"); moveGlide(btn); }
+    }
+
+    function toggleMobileDrawer(open) {
+      document.getElementById("sidebar").classList.toggle("mobile-open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("show", open);
+    }
+    function toggleCollapse() {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+      setTimeout(() => moveGlide(document.querySelector(".nav-item.active")), 50);
+    }
+    function focusSearch() {
+      const sb = document.getElementById("sidebar");
+      if (sb.classList.contains("collapsed")) sb.classList.remove("collapsed");
+      setTimeout(() => document.getElementById("searchInput").focus(), 100);
+    }
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("dark-mode");
+      document.getElementById("themeSwitch").classList.toggle("on", isDark);
+      document.getElementById("themeLbl").textContent = isDark ? "Apple Dark Glass" : "Apple Light Glass";
+      document.getElementById("topThemeLbl").textContent = isDark ? "☀ Light Glass" : "☾ Dark Glass";
+      document.getElementById("mThemeLbl").textContent = isDark ? "☀ Sáng" : "☾ Tối";
+      const logo = document.getElementById("sbLogo");
+      logo.classList.remove("spin");
+      void logo.offsetWidth;
+      logo.classList.add("spin");
+    }
+
+    const navWrap = document.getElementById("navWrap");
+    navWrap.querySelectorAll(".nav-item").forEach(item => item.addEventListener("mouseenter", () => moveGlide(item)));
+    navWrap.addEventListener("mouseleave", () => moveGlide(navWrap.querySelector(".nav-item.active")));
+
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        focusSearch();
+      }
+    });
+
+    setRange("30d", document.querySelector(".seg-btn.active"));
+    renderTable();
+    moveGlide(navWrap.querySelector(".nav-item.active"));
+  </script>
+</body>
+</html>
