@@ -13,9 +13,12 @@ agy/
     │   ├── appleglass/
     │   │   ├── SKILL.md
     │   │   └── assets/appleglass.html
-    │   └── aurora/
+    │   ├── aurora/
+    │   │   ├── SKILL.md
+    │   │   └── assets/aurora.html
+    │   └── glassy/
     │       ├── SKILL.md
-    │       └── assets/aurora.html
+    │       └── assets/glassy.html
     └── login/
         ├── README.md
         └── inspired/
@@ -29,6 +32,7 @@ agy/
 | :--- | :--- | :--- |
 | `appleglass` | `skills/index/appleglass/` | Giao diện **Apple Liquid Glass (Apple Light Glass mặc định + Dark Glass toggle)** kèm **Floating Glass Left Sidebar** (thu gọn capsule `72px`, viên thuốc kính trượt, tìm nhanh `⌘K`, cây lọc danh mục & mobile bottom nav). |
 | `aurora` | `skills/index/aurora/` | Dashboard thống kê **Dark Glass mặc định (+ Apple Light Glass toggle)** với ánh sáng aurora, **Floating Glass Left Sidebar** chứa cây lọc nhanh, **5 thẻ KPI**, **3 biểu đồ cột ngang lọc chéo** & bảng dữ liệu tự mở. |
+| `glassy` | `skills/index/glassy/` | Dashboard **Warm Coral & Champagne Glassmorphism (Glassy Dashboard V24)** với sidebar kính đất nung thu gọn (`72px`), ô tìm AI orb `⌘K`, banner Sprint san hô kèm vòng tiến độ `68%` có avatar xoay quanh, lịch tuần tương tác, **4 `StatsCard` KPI có sparkline**, 6 nút tác vụ nhanh & biểu đồ Revenue/Channel. |
 | `inspired` | `skills/login/inspired/` | Trang đăng nhập **Glass-Inspired Liquid Glass** (Dark Dusk mặc định + Light Misty toggle), tab kéo/trượt `Sign in / Create account`, input dạng viên thuốc, nút `Sign in + →` biến hình `Signing in...`, công tắc `Enterprise SSO`, hiệu ứng sóng kính lan tỏa & OAuth `GitHub / Google`. |
 
 ---
