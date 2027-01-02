@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Glass OTP Input — skills/otp/liquidglass</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #07080d;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Obsidian Micro-Grid Backdrop */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212, 180, 117, 0.05) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        #07080d;
+      background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+      cursor: text;
+    }
+
+    /* Ambient Radial Bloom (Champagne Gold -> Crimson Error -> Gold Verified) */
+    .ambient-bloom {
+      position: absolute;
+      width: 560px;
+      height: 300px;
+      border-radius: 999px;
+      pointer-events: none;
+      filter: blur(88px);
+      opacity: 0.42;
+      background: radial-gradient(circle, rgba(226, 194, 132, 0.34) 0%, rgba(168, 139, 92, 0.08) 55%, transparent 78%);
+      transition: background 0.5s ease, opacity 0.45s ease, transform 0.6s cubic-bezier(.22, 1, .36, 1);
+      z-index: 1;
+    }
+    .stage.state-error .ambient-bloom {
+      opacity: 0.72;
+      transform: scale(1.12);
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.46) 0%, rgba(185, 28, 28, 0.16) 55%, transparent 78%);
+    }
+    .stage.state-verified .ambient-bloom {
+      opacity: 0.6;
+      transform: scale(0.95);
+      background: radial-gradient(circle, rgba(243, 217, 153, 0.42) 0%, rgba(212, 180, 117, 0.14) 55%, transparent 78%);
+    }
+
+    /* OTP Interactive Container */
+    .otp-scene {
+      position: relative;
+      z-index: 5;
+      width: 460px;
+      max-width: 94vw;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* WebGL / 2D Liquid Glass Layer */
+    #liquidCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Floating 6-Digit Overlay (Zero box borders!) */
+    .digits-row {
+      position: relative;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: repeat(6, 54px);
+      gap: 6px;
+      transform: translateY(-18px);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+    .stage.state-verified .digits-row {
+      opacity: 0;
+      transform: translateY(-34px) scale(0.88);
+    }
+
+    .digit-cell {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+      text-shadow: 0 0 18px rgba(243, 217, 153, 0.25);
+      opacity: 0;
+      transform: translateY(10px) scale(0.82);
+      transition: opacity 0.26s ease, transform 0.32s cubic-bezier(.22, 1, .36, 1), color 0.28s ease;
+    }
+    .digit-cell.filled {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .stage.state-error .digit-cell.filled {
+      color: #fecaca;
+      text-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+    }
+
+    /* Verified Medallion Checkmark Overlay */
+    .verified-mark {
+      position: absolute;
+      z-index: 7;
+      width: 66px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.35s ease 0.14s, transform 0.45s cubic-bezier(.22, 1, .36, 1) 0.12s;
+    }
+    .stage.state-verified .verified-mark {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .check-path {
+      stroke-dasharray: 42;
+      stroke-dashoffset: 42;
+      transition: stroke-dashoffset 0.55s cubic-bezier(.22, 1, .36, 1) 0.22s;
+    }
+    .stage.state-verified .check-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Status Label Underneath */
+    .status-text {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      font-size: 12.5px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+    }
+    .status-text.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .status-text.error { color: #f87171; }
+    .status-text.verified { color: #e8cfa0; }
+
+    /* Hidden Native Numeric Input (Desktop + Mobile Keypad + Paste) */
+    #otpNative {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+      top: 50%;
+      left: 50%;
+    }
+
+    /* Subtle Demo Controls Footer (Optional — remove in production) */
+    .demo-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.62);
+      backdrop-filter: blur(12px);
+    }
+    .demo-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .demo-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); }
+    .demo-code { color: #f3d999; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    @media (max-width: 480px) {
+      .digits-row { grid-template-columns: repeat(6, 42px); gap: 4px; }
+      .digit-cell { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" class="stage" onclick="focusOtp()">
+    <div class="ambient-bloom" aria-hidden="true"></div>
+
+    <div class="otp-scene" id="otpScene">
+      <canvas id="liquidCanvas"></canvas>
+
+      <div class="digits-row" id="digitsRow" aria-hidden="true">
+        <div class="digit-cell"></div>
+        <div class="digit-cell"></div>
+        <div class="digit-cell"></div>
+        <div class="digit-cell"></div>
+        <div class="digit-cell"></div>
+        <div class="digit-cell"></div>
+      </div>
+
+      <div class="verified-mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path class="check-path" d="M8.5 16.5L13.8 21.8L24 10.8" stroke="#f3d999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div id="statusText" class="status-text"></div>
+    </div>
+
+    <input id="otpNative" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="Enter 6-digit verification code" />
+
+    <div class="demo-bar" onclick="event.stopPropagation()">
+      <span>Type 6 digits · Valid: <strong class="demo-code">123456</strong></span>
+      <button class="demo-btn" type="button" onclick="demoPlay('123456')">Demo valid</button>
+      <button class="demo-btn" type="button" onclick="demoPlay('145612')">Demo error</button>
+      <button class="demo-btn" type="button" onclick="resetOtp()">Reset</button>
+    </div>
+  </main>
+
+  <script>
+    // Spring physics drives every glass shape
+    class Spring {
+      constructor(value = 0, stiffness = 240, damping = 22) {
+        this.value = value;
+        this.target = value;
+        this.velocity = 0;
+        this.stiffness = stiffness;
+        this.damping = damping;
+      }
+      step(dt) {
+        this.velocity += (this.stiffness * (this.target - this.value) - this.damping * this.velocity) * dt;
+        this.value += this.velocity * dt;
+      }
+    }
+
+    const EXPECTED_CODE = "123456"; // Demo verification code
+    const SLOT_COUNT = 6;
+
+    const stage = document.getElementById("stage");
+    const otpScene = document.getElementById("otpScene");
+    const canvas = document.getElementById("liquidCanvas");
+    const otpInput = document.getElementById("otpNative");
+    const statusText = document.getElementById("statusText");
+    const digitCells = Array.from(document.querySelectorAll(".digit-cell"));
+
+    let code = "";
+    let phase = "idle"; // "idle" | "error" | "verified"
+    let timers = [];
+
+    // Springs for each slot's melt/focus state + global thread + medallion + error shake
+    const slotScale = Array.from({ length: SLOT_COUNT }, () => new Spring(0, 260, 20));
+    const slotFocus = Array.from({ length: SLOT_COUNT }, () => new Spring(0, 280, 22));
+    const threadEnd = new Spring(-1, 210, 21);
+    const threadAlpha = new Spring(0, 220, 22);
+    const medallionR = new Spring(0, 170, 18);
+    const errorMix = new Spring(0, 200, 20);
+    const shakeX = new Spring(0, 520, 14);
+
+    // Try WebGL GLSL SDF metaball shader first; fall back seamlessly to crisp Canvas 2D
+    const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
+    let glProg = null;
+    let glUniforms = {};
+
+    if (gl) {
+      const vsSrc = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+      const fsSrc = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform vec2 uRes;
+        uniform float uSlotsX[6];
+        uniform float uSlotScale[6];
+        uniform float uSlotFocus[6];
+        uniform float uThreadStart;
+        uniform float uThreadEnd;
+        uniform float uThreadAlpha;
+        uniform float uMedallionR;
+        uniform float uErrorMix;
+        uniform float uShakeX;
+
+        float smin(float a, float b, float k) {
+          float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+          return mix(b, a, h) - k * h * (1.0 - h);
+        }
+
+        float sdSegment(vec2 p, vec2 a, vec2 b) {
+          vec2 pa = p - a, ba = b - a;
+          float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
+          return length(pa - ba * h);
+        }
+
+        void main() {
+          vec2 p = vec2(vUv.x * uRes.x - uShakeX, (1.0 - vUv.y) * uRes.y);
+          vec2 center = vec2(uRes.x * 0.5, uRes.y * 0.5);
+          float lineY = center.y + 18.0;
+
+          vec3 goldCol = vec3(0.94, 0.84, 0.60);
+          vec3 errCol  = vec3(0.97, 0.36, 0.38);
+          vec3 tint = mix(goldCol, errCol, uErrorMix);
+
+          vec3 col = vec3(0.0);
+          float alpha = 0.0;
+
+          // 1. Liquid-glass horizontal thread melting entered slots together (SDF capsule)
+          float dThread = 1e5;
+          if (uThreadAlpha > 0.01) {
+            vec2 a = vec2(uThreadStart, lineY);
+            vec2 b = vec2(max(uThreadStart + 1.0, uThreadEnd), lineY);
+            dThread = sdSegment(p, a, b) - 1.35;
+          }
+
+          // 2. Idle pinpoints + focused glass orb (smoothly blended into liquid thread via smin)
+          for (int i = 0; i < 6; i++) {
+            vec2 sp = vec2(uSlotsX[i], lineY);
+            float filled = uSlotScale[i];
+            float foc = uSlotFocus[i];
+
+            // Idle glowing pinpoint dot (fades when filled or medallion active)
+            float idleVis = (1.0 - filled) * (1.0 - foc) * (1.0 - smoothstep(4.0, 20.0, uMedallionR));
+            if (idleVis > 0.01) {
+              float dDot = length(p - sp) - 2.3;
+              float core = smoothstep(1.8, -0.5, dDot);
+              float halo = exp(-max(dDot, 0.0) * 0.16) * 0.35;
+              col += tint * (core * 0.85 + halo) * idleVis;
+              alpha = max(alpha, (core * 0.85 + halo) * idleVis);
+            }
+
+            // Focused hollow liquid-glass orb with crisp silver-white specular rim
+            float orbVis = foc * (1.0 - smoothstep(4.0, 18.0, uMedallionR));
+            if (orbVis > 0.01) {
+              float r = mix(3.5, 8.8, orbVis);
+              float dOrb = length(p - sp) - r;
+              float fillBody = smoothstep(1.0, -1.0, dOrb);
+              float rim = exp(-abs(dOrb) * 0.95);
+              float topSpec = exp(-length(p - (sp + vec2(0.0, -r * 0.72))) * 0.25) * 0.55;
+              float glow = exp(-max(dOrb, 0.0) * 0.11) * 0.32;
+              vec3 orbCol = vec3(0.08, 0.10, 0.16) * fillBody + mix(vec3(0.92, 0.95, 1.0), tint, 0.35) * (rim * 0.95 + topSpec) + tint * glow;
+              col += orbCol * orbVis;
+              alpha = max(alpha, clamp(fillBody * 0.82 + rim * 0.95 + glow, 0.0, 1.0) * orbVis);
+            }
+
+            // Filled node contributes subtle liquid droplet bulge merged via smin
+            if (filled > 0.01 && uThreadAlpha > 0.01) {
+              float dNode = length(p - sp) - (1.8 * filled);
+              dThread = smin(dThread, dNode, 14.0);
+            }
+          }
+
+          // Render melted liquid-glass thread with specular core & bloom
+          float threadVis = uThreadAlpha * (1.0 - smoothstep(8.0, 26.0, uMedallionR));
+          if (threadVis > 0.01 && dThread < 80.0) {
+            float core = smoothstep(1.6, -0.6, dThread);
+            float spec = smoothstep(0.9, -0.3, dThread - 0.1);
+            float bloom = exp(-max(dThread, 0.0) * 0.075) * 0.42;
+            float wideGlow = exp(-max(dThread, 0.0) * 0.028) * 0.18;
+            vec3 tCol = mix(tint, vec3(1.0, 0.97, 0.92), spec * 0.75) * core + tint * (bloom + wideGlow);
+            col += tCol * threadVis;
+            alpha = max(alpha, clamp(core + bloom + wideGlow, 0.0, 1.0) * threadVis);
+          }
+
+          // 3. Verified circular liquid-glass medallion
+          if (uMedallionR > 2.0) {
+            float r = uMedallionR;
+            float dMed = length(p - center) - r;
+            float body = smoothstep(1.2, -1.2, dMed);
+            float rim = exp(-abs(dMed) * 0.85);
+            float innerGloss = smoothstep(0.0, -r, dMed) * smoothstep(r, -r * 0.4, p.y - center.y) * 0.16;
+            float outerGlow = exp(-max(dMed, 0.0) * 0.055) * 0.36;
+            vec3 mCol = vec3(0.09, 0.10, 0.14) * body * 0.8 + goldCol * (rim * 0.95 + innerGloss + outerGlow);
+            float mVis = smoothstep(2.0, 14.0, r);
+            col += mCol * mVis;
+            alpha = max(alpha, clamp(body * 0.72 + rim + outerGlow, 0.0, 1.0) * mVis);
+          }
+
+          gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+      }
+      const vs = compile(gl.VERTEX_SHADER, vsSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      if (vs && fs) {
+        glProg = gl.createProgram();
+        gl.attachShader(glProg, vs);
+        gl.attachShader(glProg, fs);
+        gl.linkProgram(glProg);
+        if (gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
+          gl.useProgram(glProg);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+          const loc = gl.getAttribLocation(glProg, "aPos");
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          ["uRes","uSlotsX","uSlotScale","uSlotFocus","uThreadStart","uThreadEnd","uThreadAlpha","uMedallionR","uErrorMix","uShakeX"]
+            .forEach(n => { glUniforms[n] = gl.getUniformLocation(glProg, n); });
+        } else {
+          glProg = null;
+        }
+      }
+    }
+
+    const ctx2d = !glProg ? canvas.getContext("2d") : null;
+    let cssW = 460, cssH = 220;
+
+    function resize() {
+      const rect = otpScene.getBoundingClientRect();
+      cssW = rect.width;
+      cssH = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      if (gl && glProg) gl.viewport(0, 0, canvas.width, canvas.height);
+      if (ctx2d) ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function getSlotXs() {
+      const sceneRect = otpScene.getBoundingClientRect();
+      return digitCells.map(cell => {
+        const r = cell.getBoundingClientRect();
+        return (r.left - sceneRect.left) + r.width / 2;
+      });
+    }
+
+    function clearTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function syncVisualTargets() {
+      const xs = getSlotXs();
+      digitCells.forEach((cell, i) => {
+        const ch = code[i] || "";
+        cell.textContent = ch;
+        cell.classList.toggle("filled", Boolean(ch));
+        slotScale[i].target = ch ? 1 : 0;
+        slotFocus[i].target = (phase === "idle" && i === code.length && code.length < SLOT_COUNT) ? 1 : 0;
+      });
+
+      if (code.length > 0 && phase !== "verified") {
+        threadAlpha.target = 1;
+        const pad = 16;
+        threadEnd.target = xs[code.length - 1] + pad;
+      } else {
+        threadAlpha.target = 0;
+        threadEnd.target = xs[0] - 16;
+      }
+      medallionR.target = phase === "verified" ? 33 : 0;
+      errorMix.target = phase === "error" ? 1 : 0;
+    }
+
+    function setStatus(msg, cls) {
+      statusText.textContent = msg || "";
+      statusText.className = "status-text" + (msg ? ` show ${cls}` : "");
+    }
+
+    function verifyCode() {
+      if (code === EXPECTED_CODE) {
+        phase = "verified";
+        stage.classList.remove("state-error");
+        stage.classList.add("state-verified");
+        setStatus("Verified", "verified");
+        syncVisualTargets();
+      } else {
+        phase = "error";
+        stage.classList.remove("state-verified");
+        stage.classList.add("state-error");
+        setStatus("Incorrect code", "error");
+        shakeX.velocity = 440;
+        syncVisualTargets();
+        timers.push(setTimeout(() => {
+          if (phase === "error") resetOtp();
+        }, 1650));
+      }
+    }
+
+    window.resetOtp = function resetOtp() {
+      clearTimers();
+      code = "";
+      phase = "idle";
+      otpInput.value = "";
+      stage.classList.remove("state-error", "state-verified");
+      setStatus("", "");
+      syncVisualTargets();
+      focusOtp();
+    };
+
+    window.focusOtp = function focusOtp() {
+      otpInput.focus();
+    };
+
+    window.demoPlay = function demoPlay(seq) {
+      resetOtp();
+      [...seq].forEach((ch, idx) => {
+        timers.push(setTimeout(() => {
+          code += ch;
+          otpInput.value = code;
+          syncVisualTargets();
+          if (code.length === SLOT_COUNT) {
+            timers.push(setTimeout(verifyCode, 280));
+          }
+        }, 210 * (idx + 1)));
+      });
+    };
+
+    function handleDigits(raw) {
+      if (phase === "verified") resetOtp();
+      if (phase === "error") return;
+      const digits = (raw || "").replace(/\D/g, "").slice(0, SLOT_COUNT);
+      code = digits;
+      otpInput.value = code;
+      syncVisualTargets();
+      if (code.length === SLOT_COUNT) {
+        timers.push(setTimeout(verifyCode, 220));
+      }
+    }
+
+    otpInput.addEventListener("input", () => handleDigits(otpInput.value));
+    otpInput.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData("text");
+      handleDigits(text);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") { resetOtp(); return; }
+      if (phase === "verified" && /^[0-9]$/.test(e.key)) {
+        resetOtp();
+        handleDigits(e.key);
+        return;
+      }
+      if (document.activeElement !== otpInput) focusOtp();
+    });
+
+    // Animation loop
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.032, (now - lastTs) / 1000);
+      lastTs = now;
+
+      const xs = getSlotXs();
+      if (threadEnd.value < 0) {
+        threadEnd.value = xs[0] - 16;
+        threadEnd.target = xs[0] - 16;
+      }
+
+      for (let i = 0; i < SLOT_COUNT; i++) {
+        slotScale[i].step(dt);
+        slotFocus[i].step(dt);
+      }
+      threadEnd.step(dt);
+      threadAlpha.step(dt);
+      medallionR.step(dt);
+      errorMix.step(dt);
+      shakeX.step(dt);
+
+      // Apply subtle error shake to digits row too
+      const dRow = document.getElementById("digitsRow");
+      if (phase !== "verified") {
+        dRow.style.transform = `translate(${shakeX.value.toFixed(2)}px, -18px)`;
+      }
+
+      if (gl && glProg) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(glUniforms.uRes, cssW, cssH);
+        gl.uniform1fv(glUniforms.uSlotsX, new Float32Array(xs));
+        gl.uniform1fv(glUniforms.uSlotScale, new Float32Array(slotScale.map(s => s.value)));
+        gl.uniform1fv(glUniforms.uSlotFocus, new Float32Array(slotFocus.map(s => s.value)));
+        gl.uniform1f(glUniforms.uThreadStart, xs[0] - 16);
+        gl.uniform1f(glUniforms.uThreadEnd, threadEnd.value);
+        gl.uniform1f(glUniforms.uThreadAlpha, threadAlpha.value);
+        gl.uniform1f(glUniforms.uMedallionR, medallionR.value);
+        gl.uniform1f(glUniforms.uErrorMix, errorMix.value);
+        gl.uniform1f(glUniforms.uShakeX, shakeX.value);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      } else if (ctx2d) {
+        // Fallback Canvas 2D renderer
+        ctx2d.clearRect(0, 0, cssW, cssH);
+        const lineY = cssH / 2 + 18;
+        const isErr = errorMix.value > 0.5;
+        const strokeCol = isErr ? "#f87171" : "#f3d999";
+
+        if (threadAlpha.value > 0.02 && medallionR.value < 16) {
+          ctx2d.save();
+          ctx2d.globalAlpha = threadAlpha.value * (1 - medallionR.value / 24);
+          ctx2d.strokeStyle = strokeCol;
+          ctx2d.shadowColor = strokeCol;
+          ctx2d.shadowBlur = 18;
+          ctx2d.lineWidth = 2.4;
+          ctx2d.lineCap = "round";
+          ctx2d.beginPath();
+          ctx2d.moveTo(xs[0] - 16 + shakeX.value, lineY);
+          ctx2d.lineTo(Math.max(xs[0] - 14, threadEnd.value) + shakeX.value, lineY);
+          ctx2d.stroke();
+          ctx2d.restore();
+        }
+
+        if (medallionR.value < 16) {
+          xs.forEach((x, i) => {
+            const foc = slotFocus[i].value;
+            const filled = slotScale[i].value;
+            if (foc > 0.05) {
+              ctx2d.save();
+              ctx2d.beginPath();
+              ctx2d.arc(x + shakeX.value, lineY, 3 + foc * 5.5, 0, Math.PI * 2);
+              ctx2d.fillStyle = "rgba(15, 20, 32, 0.85)";
+              ctx2d.fill();
+              ctx2d.strokeStyle = "rgba(241, 245, 249, 0.9)";
+              ctx2d.lineWidth = 1.4;
+              ctx2d.stroke();
+              ctx2d.restore();
+            } else if (filled < 0.5) {
+              ctx2d.save();
+              ctx2d.beginPath();
+              ctx2d.arc(x + shakeX.value, lineY, 2.3, 0, Math.PI * 2);
+              ctx2d.fillStyle = "#e5c88c";
+              ctx2d.shadowColor = "#e5c88c";
+              ctx2d.shadowBlur = 8;
+              ctx2d.fill();
+              ctx2d.restore();
+            }
+          });
+        }
+
+        if (medallionR.value > 2) {
+          ctx2d.save();
+          ctx2d.beginPath();
+          ctx2d.arc(cssW / 2, cssH / 2, medallionR.value, 0, Math.PI * 2);
+          ctx2d.fillStyle = "rgba(18, 22, 32, 0.78)";
+          ctx2d.fill();
+          ctx2d.strokeStyle = "#f3d999";
+          ctx2d.shadowColor = "#f3d999";
+          ctx2d.shadowBlur = 22;
+          ctx2d.lineWidth = 1.6;
+          ctx2d.stroke();
+          ctx2d.restore();
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    syncVisualTargets();
+    focusOtp();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

@@ -22,11 +22,16 @@ agy/
     │   └── google/
     │       ├── SKILL.md
     │       └── assets/google.html
-    └── login/
+    ├── login/
+    │   ├── README.md
+    │   └── inspired/
+    │       ├── SKILL.md
+    │       └── assets/inspired.html
+    └── otp/
         ├── README.md
-        └── inspired/
+        └── liquidglass/
             ├── SKILL.md
-            └── assets/inspired.html
+            └── assets/liquidglass.html
 ```
 
 ## Danh sách Skill hiện có
@@ -38,6 +43,7 @@ agy/
 | `glassy` | `skills/dashboard/glassy/` | Dashboard **Warm Coral & Champagne Glassmorphism (Glassy Dashboard V24)** với sidebar kính đất nung thu gọn (`72px`), ô tìm AI orb `⌘K`, banner Sprint san hô kèm vòng tiến độ `68%` có avatar xoay quanh, lịch tuần tương tác, **4 `StatsCard` KPI có sparkline**, 6 nút tác vụ nhanh & biểu đồ Revenue/Channel. |
 | `google` | `skills/dashboard/google/` | Dashboard **Google Material Design 3 (Material You / Workspace & Gemini)** phẳng sắc nét (`#f0f4f9` + sheet trắng / Dark Gemini `#131314`), Navigation Rail thu gọn + nút **Extended FAB `＋ Tạo mới`**, thanh tìm kiếm viên thuốc (`/`), banner tóm tắt AI kiểu Gemini, Segmented Button có `✓`, 4 thẻ KPI 4 màu Google, thanh phân bổ 4 màu & Filter Chips lọc bảng trực tiếp. |
 | `inspired` | `skills/login/inspired/` | Trang đăng nhập **Glass-Inspired Liquid Glass** (Dark Dusk mặc định + Light Misty toggle), tab kéo/trượt `Sign in / Create account`, input dạng viên thuốc, nút `Sign in + →` biến hình `Signing in...`, công tắc `Enterprise SSO`, hiệu ứng sóng kính lan tỏa & OAuth `GitHub / Google`. |
+| `liquidglass` | `skills/otp/liquidglass/` | Màn hình nhập mã xác thực **Liquid Glass OTP Input** (`Type · melt · verify`) không khung trên nền obsidian lưới vuông (`#07080d`), vật lý lò xo `Spring` + WebGL GLSL SDF metaball hòa tan các giọt kính thành dải sáng liên tục (có fallback Canvas 2D), tự động xác thực khi đủ 6 số (sai rung đỏ `Incorrect code` tự reset; đúng hội tụ thành huy hiệu kính vàng + dấu tick `Verified`). |
 
 ---
 
