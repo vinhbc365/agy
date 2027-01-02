@@ -1,6 +1,6 @@
 ---
 name: google
-description: Google Material Design 3 (Material You / Google Workspace & Gemini style) Dashboard UI template ("google", also matches "material3", "material-you", "google-workspace"). Features crisp tonal surface elevation (Light #f0f4f9 + #ffffff rounded sheet default, Dark Gemini #131314 + #1b1c1d toggle), collapsible left M3 Navigation Rail/Drawer with iconic Extended FAB (+ Tạo mới), Google pill search bar (/ shortcut), Gemini AI insight banner, M3 Segmented Buttons with checkmark, 4 tonal KPI cards in Google 4-color palette, interactive dual-series chart, multi-color quota bar, and live-filterable M3 Filter Chips + data table. Use whenever the user asks to apply "google", "dashboard/google", or a Google Material Design 3 / Workspace dashboard to a web app, admin console, or Google Apps Script UI.
+description: Google Material Design 3 (Material You / Google Workspace & Gemini style) Dashboard UI template ("google", also matches "material3", "material-you", "google-workspace"). Features crisp tonal surface elevation (Light #f0f4f9 + #ffffff rounded sheet default, Dark Gemini #131314 + #1b1c1d toggle), collapsible left M3 Navigation Rail/Drawer with iconic Extended FAB (+ Tạo mới), Google pill search bar (/ shortcut), Gemini AI insight banner, M3 Segmented Buttons with checkmark, 4 tonal KPI cards in Google 4-color palette, interactive dual-series chart, 4-color category breakdown bar, and live-filterable M3 Filter Chips + data table. Use whenever the user asks to apply "google", "dashboard/google", or a Google Material Design 3 / Workspace dashboard to a web app, admin console, or Google Apps Script UI.
 ---
 # google — Google Material Design 3 (Material You / Workspace) Dashboard Template
 
@@ -31,7 +31,7 @@ Fetch the complete self-contained production reference file `assets/google.html`
   - Visible down to `561px` (`204px` on medium/split-pane widths); converts into a slide-out drawer with backdrop on narrow mobile (`<= 560px`).
   - **Extended FAB (`＋ Tạo mới`):** `56px`-tall rounded-`16px` tonal blue button (`#c2e7ff`), morphing cleanly into a `56×56` icon FAB when collapsed.
   - **M3 Pill Nav Items:** Full-pill hover/active highlight (`#d3e3fd` / `#004a77`) with red alert badge.
-  - **4-Color Label Filters + Storage Quota Bar** (Google Drive style multi-segment bar).
+  - **4-Color Label Filters:** Clean category filters with Google 4-color dots (no storage quota widget in sidebar).
 
 ### 3. Main Rounded Sheet & Bento Components
 1. **Sheet Header + M3 Segmented Buttons:** Clean title/subtitle paired with a bordered pill segmented control (`7 ngày` | `✓ 30 ngày` | `Quý này`) that dynamically toggles the leading `✓` checkmark and updates KPIs + chart data.
@@ -39,7 +39,7 @@ Fetch the complete self-contained production reference file `assets/google.html`
 3. **4-Column M3 Tonal KPI Grid:** Rounded-`20px` tonal cards with tinted `38px` icon badges (Blue / Green / Amber / Red), trend chips, and tabular numbers.
 4. **Charts Row (`1.65fr : 1fr`):**
    - Outlined dual-series SVG chart (solid Google Blue primary line + area fill, dashed Google Green secondary series).
-   - Resource / Quota Breakdown card with a 4-color segmented horizontal progress bar and aligned list.
+   - Category Breakdown card with a 4-color segmented horizontal ratio bar and aligned percentage list.
 5. **M3 Filter Chips + Outlined Data Table:** Interactive rounded-`8px` filter chips (showing `✓` when active) synced with the sidebar labels and top search pill, driving a clean bordered data table.
 
 ## Workflow When Applying to a New Project

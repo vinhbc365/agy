@@ -280,25 +280,6 @@
     }
     .dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
 
-    /* Quota Mini Widget in Sidebar (Google Drive style) */
-    .quota-box {
-      margin: 10px 8px 0;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--surface-card-2);
-      border: 1px solid var(--outline-subtle);
-      font-size: 12px;
-      color: var(--text-2);
-    }
-    .quota-bar {
-      height: 5px;
-      border-radius: 99px;
-      background: var(--outline);
-      overflow: hidden;
-      margin: 8px 0 6px;
-      display: flex;
-    }
-
     .m3-sidebar.collapsed .hide-col { display: none !important; }
     .m3-sidebar.collapsed .m3-nav-item {
       width: 56px;
@@ -632,19 +613,6 @@
       <button class="m3-nav-item hide-col" onclick="filterChip('warning', null)">
         <span class="dot" style="background:var(--g-yellow)"></span><span>Cần rà soát</span>
       </button>
-
-      <div class="quota-box hide-col">
-        <div style="display:flex;justify-content:space-between;font-weight:600;color:var(--text-1)">
-          <span>Dung lượng lưu trữ</span>
-          <span class="mono">68%</span>
-        </div>
-        <div class="quota-bar">
-          <div style="width:36%;background:#1a73e8"></div>
-          <div style="width:18%;background:#34a853"></div>
-          <div style="width:14%;background:#fbbc04"></div>
-        </div>
-        <div class="mono" style="font-size:11.5px;color:var(--text-3)">10,2 GB / 15 GB đang dùng</div>
-      </div>
     </aside>
 
     <!-- Rounded White / Dark Workspace Sheet -->
@@ -747,11 +715,11 @@
         <div class="card-outlined">
           <div class="card-head" style="margin-bottom:6px">
             <div>
-              <h2 class="card-title">Phân bổ tài nguyên</h2>
-              <div class="card-sub">Theo 4 nhóm dịch vụ Google palette</div>
+              <h2 class="card-title">Phân bổ theo nhóm</h2>
+              <div class="card-sub">Tỷ trọng 4 nhóm dịch vụ chính</div>
             </div>
           </div>
-          <div class="mono" style="font-size:24px;font-weight:600;margin-top:4px">10,2 GB <span style="font-size:13px;font-weight:400;color:var(--text-3)">/ 15 GB</span></div>
+          <div class="mono" style="font-size:24px;font-weight:600;margin-top:4px">100% <span style="font-size:13px;font-weight:400;color:var(--text-3)">· 4 nhóm hoạt động</span></div>
           <div class="multi-bar">
             <div style="width:44%;background:#1a73e8;border-radius:99px 0 0 99px"></div>
             <div style="width:26%;background:#34a853"></div>
@@ -759,10 +727,10 @@
             <div style="width:12%;background:#ea4335;border-radius:0 99px 99px 0"></div>
           </div>
           <div class="usage-list">
-            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#1a73e8;margin-right:8px"></i>Apps Script & Drive</span><strong class="mono">4,5 GB</strong></div>
-            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#34a853;margin-right:8px"></i>Docker Volumes</span><strong class="mono">2,7 GB</strong></div>
-            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#fbbc04;margin-right:8px"></i>Bản sao lưu & Logs</span><strong class="mono">1,8 GB</strong></div>
-            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#ea4335;margin-right:8px"></i>Sơ đồ & Media</span><strong class="mono">1,2 GB</strong></div>
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#1a73e8;margin-right:8px"></i>Web & Apps Script</span><strong class="mono">44%</strong></div>
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#34a853;margin-right:8px"></i>Docker Services</span><strong class="mono">26%</strong></div>
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#fbbc04;margin-right:8px"></i>Cổng dữ liệu & Mount</span><strong class="mono">18%</strong></div>
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#ea4335;margin-right:8px"></i>Tự động hóa & Cảnh báo</span><strong class="mono">12%</strong></div>
           </div>
         </div>
       </section>
