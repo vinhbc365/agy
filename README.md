@@ -16,9 +16,12 @@ agy/
     │   ├── aurora/
     │   │   ├── SKILL.md
     │   │   └── assets/aurora.html
-    │   └── glassy/
+    │   ├── glassy/
+    │   │   ├── SKILL.md
+    │   │   └── assets/glassy.html
+    │   └── google/
     │       ├── SKILL.md
-    │       └── assets/glassy.html
+    │       └── assets/google.html
     └── login/
         ├── README.md
         └── inspired/
@@ -33,6 +36,7 @@ agy/
 | `apple` | `skills/dashboard/apple/` | Dashboard **Apple Liquid Glass (Apple Light Glass mặc định + Dark Glass toggle)** kèm **Floating Glass Left Sidebar** thu gọn capsule `72px` (luôn hiện ở cả split-pane, trượt drawer trên mobile), viên thuốc kính trượt, tìm nhanh `⌘K`, cây lọc trạng thái, vòng mục tiêu đồng tâm + 2×2 KPI, biểu đồ cột-miền & bảng lọc trực tiếp. |
 | `aurora` | `skills/dashboard/aurora/` | Dashboard thống kê **Dark Glass mặc định (+ Apple Light Glass toggle)** với ánh sáng aurora, **Floating Glass Left Sidebar** chứa cây lọc nhanh, **5 thẻ KPI**, **3 biểu đồ cột ngang lọc chéo** & bảng dữ liệu tự mở. |
 | `glassy` | `skills/dashboard/glassy/` | Dashboard **Warm Coral & Champagne Glassmorphism (Glassy Dashboard V24)** với sidebar kính đất nung thu gọn (`72px`), ô tìm AI orb `⌘K`, banner Sprint san hô kèm vòng tiến độ `68%` có avatar xoay quanh, lịch tuần tương tác, **4 `StatsCard` KPI có sparkline**, 6 nút tác vụ nhanh & biểu đồ Revenue/Channel. |
+| `google` | `skills/dashboard/google/` | Dashboard **Google Material Design 3 (Material You / Workspace & Gemini)** phẳng sắc nét (`#f0f4f9` + sheet trắng / Dark Gemini `#131314`), Navigation Rail thu gọn + nút **Extended FAB `＋ Tạo mới`**, thanh tìm kiếm viên thuốc (`/`), banner tóm tắt AI kiểu Gemini, Segmented Button có `✓`, 4 thẻ KPI 4 màu Google, thanh dung lượng đa màu & Filter Chips lọc bảng trực tiếp. |
 | `inspired` | `skills/login/inspired/` | Trang đăng nhập **Glass-Inspired Liquid Glass** (Dark Dusk mặc định + Light Misty toggle), tab kéo/trượt `Sign in / Create account`, input dạng viên thuốc, nút `Sign in + →` biến hình `Signing in...`, công tắc `Enterprise SSO`, hiệu ứng sóng kính lan tỏa & OAuth `GitHub / Google`. |
 
 ---

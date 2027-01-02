@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tham khảo: Google Material 3 Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Google Sans", "Product Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Google Material Design 3 — Light Theme (Default: Workspace / Drive / Gemini) */
+    body {
+      --surface-bg: #f0f4f9;          /* M3 Surface Container Low */
+      --surface-sheet: #ffffff;       /* Main Workspace Sheet */
+      --surface-card: #f8fafd;        /* Tonal Card */
+      --surface-card-2: #ffffff;      /* Outlined Card */
+      --surface-search: #e9eef6;      /* Google Pill Search Bar */
+      --surface-search-focus: #ffffff;
+      --surface-hover: rgba(11, 87, 208, 0.06);
+      --outline: #dde3ea;
+      --outline-subtle: #e8edf4;
+      --text-1: #1f1f1f;
+      --text-2: #444746;
+      --text-3: #5e5e5e;
+      --primary: #0b57d0;
+      --primary-hover: #0842a0;
+      --primary-container: #d3e3fd;
+      --on-primary-container: #041e49;
+      --fab-bg: #c2e7ff;
+      --fab-text: #001d35;
+      --fab-shadow: 0 2px 6px rgba(0, 29, 53, 0.14), 0 1px 2px rgba(0, 29, 53, 0.1);
+      --g-blue: #1a73e8;
+      --g-green: #188038;
+      --g-yellow: #e37400;
+      --g-red: #d93025;
+      --g-blue-bg: #e8f0fe;
+      --g-green-bg: #e6f4ea;
+      --g-yellow-bg: #fef7e0;
+      --g-red-bg: #fce8e6;
+      --seg-active: #c2e7ff;
+      --seg-text: #001d35;
+      --gemini-bg: linear-gradient(135deg, rgba(66,133,244,0.08) 0%, rgba(155,114,203,0.08) 52%, rgba(217,101,112,0.08) 100%);
+      --gemini-border: rgba(66, 133, 244, 0.24);
+      background: var(--surface-bg);
+      color: var(--text-1);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Google Material Design 3 — Dark Theme (Gemini / Workspace Dark) */
+    body.dark-mode {
+      --surface-bg: #131314;
+      --surface-sheet: #1b1c1d;
+      --surface-card: #222326;
+      --surface-card-2: #1e1f20;
+      --surface-search: #282a2c;
+      --surface-search-focus: #303236;
+      --surface-hover: rgba(168, 199, 250, 0.08);
+      --outline: #333538;
+      --outline-subtle: #2b2d30;
+      --text-1: #e3e3e3;
+      --text-2: #c4c7c5;
+      --text-3: #8e918f;
+      --primary: #a8c7fa;
+      --primary-hover: #d3e3fd;
+      --primary-container: #004a77;
+      --on-primary-container: #c2e7ff;
+      --fab-bg: #004a77;
+      --fab-text: #c2e7ff;
+      --fab-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --g-blue: #8ab4f8;
+      --g-green: #81c995;
+      --g-yellow: #fdd663;
+      --g-red: #f28b82;
+      --g-blue-bg: rgba(138, 180, 248, 0.14);
+      --g-green-bg: rgba(129, 201, 149, 0.14);
+      --g-yellow-bg: rgba(253, 214, 99, 0.14);
+      --g-red-bg: rgba(242, 139, 130, 0.14);
+      --seg-active: #004a77;
+      --seg-text: #c2e7ff;
+      --gemini-bg: linear-gradient(135deg, rgba(138,180,248,0.12) 0%, rgba(186,134,252,0.1) 52%, rgba(242,139,130,0.1) 100%);
+      --gemini-border: rgba(138, 180, 248, 0.28);
+    }
+
+    .mono { font-variant-numeric: tabular-nums; font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Top App Bar (Google Workspace Shell) */
+    .g-appbar {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      height: 64px;
+      padding: 0 16px;
+      background: var(--surface-bg);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--text-1); }
+
+    .g-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 170px;
+      flex-shrink: 0;
+    }
+    .g-brand-name {
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-2);
+    }
+    .g-brand-name strong { font-weight: 600; color: var(--text-1); }
+
+    /* Iconic Google Pill Search Bar */
+    .g-search-wrap {
+      flex: 1;
+      max-width: 640px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--surface-search);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .g-search-wrap:focus-within {
+      background: var(--surface-search-focus);
+      border-color: var(--outline);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .g-search-wrap input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--text-1);
+      font-size: 14px;
+    }
+    .g-search-wrap input::placeholder { color: var(--text-3); }
+    .kbd-chip {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--outline);
+      color: var(--text-3);
+      flex-shrink: 0;
+    }
+
+    .appbar-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .g-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #1a73e8;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px var(--surface-bg), 0 0 0 3.5px #1a73e8;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Body Layout: M3 Navigation Rail/Drawer + Rounded Workspace Sheet */
+    .g-body {
+      display: flex;
+      padding: 0 16px 16px 12px;
+      gap: 12px;
+      min-height: calc(100vh - 64px);
+      align-items: flex-start;
+    }
+
+    /* Material 3 Left Navigation Drawer / Rail */
+    .m3-sidebar {
+      position: sticky;
+      top: 64px;
+      width: 244px;
+      flex-shrink: 0;
+      padding: 4px 4px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: width 0.28s cubic-bezier(.2, 0, 0, 1);
+    }
+    .m3-sidebar.collapsed { width: 72px; }
+
+    /* Iconic M3 Extended FAB ("Tạo mới") */
+    .m3-fab {
+      height: 56px;
+      width: 148px;
+      border-radius: 16px;
+      border: 0;
+      background: var(--fab-bg);
+      color: var(--fab-text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--fab-shadow);
+      margin: 2px 0 14px 4px;
+      transition: width 0.26s ease, box-shadow 0.2s ease, filter 0.18s ease;
+    }
+    .m3-fab:hover { box-shadow: 0 6px 14px rgba(0, 29, 53, 0.18); filter: brightness(0.98); }
+    .m3-sidebar.collapsed .m3-fab { width: 56px; padding: 0; margin-left: 4px; }
+
+    .m3-nav-item {
+      height: 44px;
+      width: 100%;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .m3-nav-item:hover { background: var(--surface-hover); color: var(--text-1); }
+    .m3-nav-item.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .m3-badge {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--g-red-bg);
+      color: var(--g-red);
+    }
+
+    .m3-divider { height: 1px; background: var(--outline); margin: 10px 12px; }
+    .m3-section-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      padding: 6px 16px 4px;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; }
+
+    /* Quota Mini Widget in Sidebar (Google Drive style) */
+    .quota-box {
+      margin: 10px 8px 0;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-card-2);
+      border: 1px solid var(--outline-subtle);
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .quota-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--outline);
+      overflow: hidden;
+      margin: 8px 0 6px;
+      display: flex;
+    }
+
+    .m3-sidebar.collapsed .hide-col { display: none !important; }
+    .m3-sidebar.collapsed .m3-nav-item {
+      width: 56px;
+      height: 44px;
+      padding: 0;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    /* Main Workspace Rounded Sheet (Google Drive / Gmail style) */
+    .g-sheet {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-sheet);
+      border-radius: 24px;
+      border: 1px solid var(--outline-subtle);
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Sheet Header + M3 Segmented Buttons */
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sheet-title { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+    .sheet-sub { margin: 3px 0 0; font-size: 13px; color: var(--text-3); }
+
+    .m3-segmented {
+      display: inline-flex;
+      border: 1px solid var(--outline);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .m3-seg-btn {
+      border: 0;
+      border-right: 1px solid var(--outline);
+      background: transparent;
+      color: var(--text-2);
+      height: 36px;
+      padding: 0 15px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .m3-seg-btn:last-child { border-right: 0; }
+    .m3-seg-btn:hover { background: var(--surface-hover); }
+    .m3-seg-btn.active { background: var(--seg-active); color: var(--seg-text); font-weight: 600; }
+
+    /* Gemini AI Insight Banner */
+    .gemini-banner {
+      border-radius: 18px;
+      padding: 13px 16px;
+      background: var(--gemini-bg);
+      border: 1px solid var(--gemini-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .gemini-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .gemini-spark {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--surface-sheet);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(66, 133, 244, 0.16);
+    }
+    .gemini-text { font-size: 13.5px; color: var(--text-1); line-height: 1.4; }
+    .m3-tonal-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--outline);
+      background: var(--surface-sheet);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease;
+    }
+    .m3-tonal-btn:hover { background: var(--surface-hover); }
+
+    /* 4 Material 3 Tonal KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .m3-card {
+      border-radius: 20px;
+      background: var(--surface-card);
+      border: 1px solid var(--outline-subtle);
+      padding: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .m3-card:hover {
+      border-color: var(--outline);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+    .kpi-row-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .kpi-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .kpi-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .kpi-num { font-size: 28px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+    .kpi-lbl { font-size: 13px; color: var(--text-2); margin-top: 5px; font-weight: 500; }
+    .kpi-note { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+
+    /* Charts Bento */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+      gap: 16px;
+    }
+    .card-outlined {
+      border-radius: 20px;
+      background: var(--surface-card-2);
+      border: 1px solid var(--outline);
+      padding: 18px 20px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 600; }
+    .card-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+    /* Multi-color Google Quota Bar */
+    .multi-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--outline-subtle);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+      margin: 12px 0 16px;
+    }
+    .usage-list { display: flex; flex-direction: column; gap: 11px; font-size: 13px; }
+    .usage-row { display: flex; align-items: center; justify-content: space-between; }
+
+    /* M3 Filter Chips + Table */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .m3-chip {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .m3-chip:hover { background: var(--surface-hover); }
+    .m3-chip.active {
+      background: var(--primary-container);
+      border-color: transparent;
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--outline); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--surface-card);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--outline-subtle);
+      color: var(--text-1);
+    }
+    tr:hover td { background: var(--surface-hover); }
+
+    /* Responsive (Keep Left Navigation Rail visible in side-pane previews >= 561px!) */
+    .drawer-backdrop { display: none; }
+    @media (max-width: 1140px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 940px) and (min-width: 561px) {
+      .m3-sidebar { width: 204px; }
+      .m3-sidebar.collapsed { width: 68px; }
+      .g-brand { min-width: auto; }
+      .g-sheet { padding: 16px 18px; }
+    }
+    @media (max-width: 560px) {
+      .g-brand-name { display: none; }
+      .g-brand { min-width: auto; }
+      .g-body { padding: 0 8px 14px; }
+      .g-sheet { padding: 14px; border-radius: 18px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .m3-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        background: var(--surface-bg);
+        padding: 14px 10px;
+        z-index: 60;
+        transform: translateX(-105%);
+        transition: transform 0.28s cubic-bezier(.2, 0, 0, 1);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      }
+      .m3-sidebar.mobile-open { transform: translateX(0); }
+      .drawer-backdrop.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.38);
+        z-index: 55;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="backdrop" class="drawer-backdrop" onclick="closeMobileDrawer()"></div>
+
+  <!-- Google Workspace Top App Bar -->
+  <header class="g-appbar">
+    <button class="icon-btn" onclick="toggleNav()" title="Thu gọn / mở menu trái" aria-label="Toggle navigation">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <div class="g-brand">
+      <!-- 4-Color Google-style Geometric Mark -->
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="2" y="2" width="11" height="11" rx="3.5" fill="#4285F4"/>
+        <rect x="15" y="2" width="11" height="11" rx="3.5" fill="#EA4335"/>
+        <rect x="2" y="15" width="11" height="11" rx="3.5" fill="#FBBC04"/>
+        <rect x="15" y="15" width="11" height="11" rx="3.5" fill="#34A853"/>
+      </svg>
+      <span class="g-brand-name"><strong>Google</strong> Console</span>
+    </div>
+
+    <!-- Google Pill Search Bar -->
+    <div class="g-search-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-3);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="Tìm kiếm dự án, dịch vụ hoặc tài nguyên..." oninput="renderTable()" />
+      <span class="kbd-chip">/</span>
+    </div>
+
+    <div class="appbar-right">
+      <button class="icon-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối" aria-label="Chuyển sáng tối">
+        <svg id="themeIco" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="g-avatar" title="vinhstack@gmail.com">V</div>
+    </div>
+  </header>
+
+  <div class="g-body">
+    <!-- Material 3 Navigation Rail / Drawer -->
+    <aside id="sidebar" class="m3-sidebar">
+      <button class="m3-fab" onclick="alert('Nút Extended FAB đặc trưng Material Design 3 (Google Drive / Gmail)!')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span class="hide-col">Tạo mới</span>
+      </button>
+
+      <button class="m3-nav-item active" onclick="setSection('Tổng quan hệ thống', this)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span class="hide-col">Tổng quan</span>
+      </button>
+      <button class="m3-nav-item" onclick="setSection('Phân tích & Chỉ số', this)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        <span class="hide-col">Phân tích</span>
+      </button>
+      <button class="m3-nav-item" onclick="setSection('Dự án & Dịch vụ', this)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="hide-col">Dự án</span>
+      </button>
+      <button class="m3-nav-item" onclick="filterChip('warning', null); setSection('Cảnh báo hệ thống', this)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="hide-col">Cảnh báo</span>
+        <span class="m3-badge hide-col mono">2</span>
+      </button>
+
+      <div class="m3-divider hide-col"></div>
+      <div class="m3-section-lbl hide-col">Nhãn phân loại</div>
+      <button class="m3-nav-item hide-col" onclick="filterChip('cloud', null)">
+        <span class="dot" style="background:var(--g-blue)"></span><span>Cloud & Apps Script</span>
+      </button>
+      <button class="m3-nav-item hide-col" onclick="filterChip('docker', null)">
+        <span class="dot" style="background:var(--g-green)"></span><span>Docker Stack</span>
+      </button>
+      <button class="m3-nav-item hide-col" onclick="filterChip('warning', null)">
+        <span class="dot" style="background:var(--g-yellow)"></span><span>Cần rà soát</span>
+      </button>
+
+      <div class="quota-box hide-col">
+        <div style="display:flex;justify-content:space-between;font-weight:600;color:var(--text-1)">
+          <span>Dung lượng lưu trữ</span>
+          <span class="mono">68%</span>
+        </div>
+        <div class="quota-bar">
+          <div style="width:36%;background:#1a73e8"></div>
+          <div style="width:18%;background:#34a853"></div>
+          <div style="width:14%;background:#fbbc04"></div>
+        </div>
+        <div class="mono" style="font-size:11.5px;color:var(--text-3)">10,2 GB / 15 GB đang dùng</div>
+      </div>
+    </aside>
+
+    <!-- Rounded White / Dark Workspace Sheet -->
+    <main class="g-sheet">
+      <div class="sheet-head">
+        <div>
+          <h1 id="sheetTitle" class="sheet-title">Tổng quan hệ thống</h1>
+          <p class="sheet-sub">Mẫu tham khảo Google Material Design 3 — sạch thoáng, phẳng sắc nét, nút FAB + Search Pill + Tonal Cards.</p>
+        </div>
+
+        <!-- M3 Segmented Control with Checkmark -->
+        <div class="m3-segmented" role="group" aria-label="Khoảng thời gian">
+          <button class="m3-seg-btn" onclick="setRange('7d', this)"><span>7 ngày</span></button>
+          <button class="m3-seg-btn active" onclick="setRange('30d', this)"><span>✓ 30 ngày</span></button>
+          <button class="m3-seg-btn" onclick="setRange('q', this)"><span>Quý này</span></button>
+        </div>
+      </div>
+
+      <!-- Gemini AI Insight Banner -->
+      <div class="gemini-banner" id="geminiBanner">
+        <div class="gemini-left">
+          <div class="gemini-spark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <defs>
+                <linearGradient id="gemGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4285F4"/>
+                  <stop offset="55%" stop-color="#9B72CB"/>
+                  <stop offset="100%" stop-color="#D96570"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#gemGrad)" d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/>
+            </svg>
+          </div>
+          <div class="gemini-text" id="geminiMsg">
+            <strong>Tóm tắt thông minh:</strong> Lưu lượng 30 ngày tăng <strong>+16,4%</strong>, toàn bộ 13 container trên <code>docker-host</code> hoạt động ổn định; có <strong>2 mục</strong> cần kiểm tra chứng chỉ & hạn mức Drive.
+          </div>
+        </div>
+        <button class="m3-tonal-btn" onclick="filterChip('warning', null)">Xem 2 cảnh báo</button>
+      </div>
+
+      <!-- 4 Material 3 Tonal KPI Cards -->
+      <section class="kpi-grid">
+        <div class="m3-card">
+          <div class="kpi-row-top">
+            <div class="kpi-ico" style="background:var(--g-blue-bg);color:var(--g-blue)">👥</div>
+            <span id="k1Diff" class="kpi-chip mono" style="background:var(--g-green-bg);color:var(--g-green)">+16.4%</span>
+          </div>
+          <div id="k1Val" class="kpi-num mono">1.238</div>
+          <div class="kpi-lbl">Tổng khách hàng</div>
+          <div class="kpi-note">8 tỉnh/thành · 20 tên miền</div>
+        </div>
+
+        <div class="m3-card">
+          <div class="kpi-row-top">
+            <div class="kpi-ico" style="background:var(--g-green-bg);color:var(--g-green)">✓</div>
+            <span id="k2Diff" class="kpi-chip mono" style="background:var(--g-green-bg);color:var(--g-green)">Ổn định</span>
+          </div>
+          <div id="k2Val" class="kpi-num mono">99.97%</div>
+          <div class="kpi-lbl">Độ sẵn sàng dịch vụ</div>
+          <div class="kpi-note">13/13 container đang chạy</div>
+        </div>
+
+        <div class="m3-card">
+          <div class="kpi-row-top">
+            <div class="kpi-ico" style="background:var(--g-yellow-bg);color:var(--g-yellow)">⚡</div>
+            <span id="k3Diff" class="kpi-chip mono" style="background:var(--g-blue-bg);color:var(--g-blue)">-18 ms</span>
+          </div>
+          <div id="k3Val" class="kpi-num mono">94 ms</div>
+          <div class="kpi-lbl">Phản hồi trung bình</div>
+          <div class="kpi-note">Đo qua cổng Reverse Proxy</div>
+        </div>
+
+        <div class="m3-card">
+          <div class="kpi-row-top">
+            <div class="kpi-ico" style="background:var(--g-red-bg);color:var(--g-red)">!</div>
+            <span class="kpi-chip mono" style="background:var(--g-red-bg);color:var(--g-red)">Ưu tiên</span>
+          </div>
+          <div id="k4Val" class="kpi-num mono">2</div>
+          <div class="kpi-lbl">Cảnh báo cần xử lý</div>
+          <div class="kpi-note">Hạn mức API & gia hạn SSL</div>
+        </div>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-grid">
+        <div class="card-outlined">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Lượt truy cập & Yêu cầu hệ thống</h2>
+              <div class="card-sub" id="chartSub">Chuỗi dữ liệu 30 ngày gần nhất</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-2)">
+              <span><i class="dot" style="display:inline-block;background:var(--g-blue);margin-right:5px"></i>Thành công</span>
+              <span><i class="dot" style="display:inline-block;background:var(--g-green);margin-right:5px"></i>Cache hit</span>
+            </div>
+          </div>
+          <svg id="gChart" viewBox="0 0 600 185" style="width:100%;height:auto;display:block"></svg>
+        </div>
+
+        <div class="card-outlined">
+          <div class="card-head" style="margin-bottom:6px">
+            <div>
+              <h2 class="card-title">Phân bổ tài nguyên</h2>
+              <div class="card-sub">Theo 4 nhóm dịch vụ Google palette</div>
+            </div>
+          </div>
+          <div class="mono" style="font-size:24px;font-weight:600;margin-top:4px">10,2 GB <span style="font-size:13px;font-weight:400;color:var(--text-3)">/ 15 GB</span></div>
+          <div class="multi-bar">
+            <div style="width:44%;background:#1a73e8;border-radius:99px 0 0 99px"></div>
+            <div style="width:26%;background:#34a853"></div>
+            <div style="width:18%;background:#fbbc04"></div>
+            <div style="width:12%;background:#ea4335;border-radius:0 99px 99px 0"></div>
+          </div>
+          <div class="usage-list">
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#1a73e8;margin-right:8px"></i>Apps Script & Drive</span><strong class="mono">4,5 GB</strong></div>
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#34a853;margin-right:8px"></i>Docker Volumes</span><strong class="mono">2,7 GB</strong></div>
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#fbbc04;margin-right:8px"></i>Bản sao lưu & Logs</span><strong class="mono">1,8 GB</strong></div>
+            <div class="usage-row"><span><i class="dot" style="display:inline-block;background:#ea4335;margin-right:8px"></i>Sơ đồ & Media</span><strong class="mono">1,2 GB</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Material 3 Filter Chips + Table -->
+      <section>
+        <div class="card-head" style="margin-bottom:10px">
+          <div>
+            <h2 class="card-title">Danh sách tài nguyên & dịch vụ</h2>
+            <div class="card-sub" id="tableCount">Hiển thị 6 mục</div>
+          </div>
+        </div>
+
+        <div class="chips-row">
+          <button class="m3-chip active" data-f="all" onclick="filterChip('all', this)">✓ Tất cả</button>
+          <button class="m3-chip" data-f="cloud" onclick="filterChip('cloud', this)">Cloud & Apps Script</button>
+          <button class="m3-chip" data-f="docker" onclick="filterChip('docker', this)">Docker Stack</button>
+          <button class="m3-chip" data-f="warning" onclick="filterChip('warning', this)">Cần rà soát (2)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã</th>
+                <th>Tên dịch vụ</th>
+                <th>Nhóm</th>
+                <th>Phản hồi</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: "GC-01", name: "Thống kê khách hàng (GAS)", group: "Cloud & Apps Script", tag: "cloud", ms: "88 ms", ok: true, st: "Đang hoạt động" },
+      { id: "GC-02", name: "OpenList Gateway", group: "Docker Stack", tag: "docker", ms: "42 ms", ok: true, st: "Đang hoạt động" },
+      { id: "GC-03", name: "Beszel Monitoring Hub", group: "Docker Stack", tag: "docker", ms: "31 ms", ok: true, st: "Đang hoạt động" },
+      { id: "GC-04", name: "Kho Skill AGY (GitHub)", group: "Cloud & Apps Script", tag: "cloud", ms: "110 ms", ok: true, st: "Đang hoạt động" },
+      { id: "GC-05", name: "Drive CLI Rate Quota", group: "Cloud & Apps Script", tag: "warning", ms: "240 ms", ok: false, st: "Cần rà soát" },
+      { id: "GC-06", name: "Reverse Proxy SSL Check", group: "Docker Stack", tag: "warning", ms: "105 ms", ok: false, st: "Cần rà soát" }
+    ];
+
+    const RANGES = {
+      "7d": { sub: "7 ngày gần nhất", k1: "312", d1: "+8.2%", k2: "99.98%", k3: "89 ms", d3: "-9 ms", labels: ["T2","T3","T4","T5","T6","T7","CN"], s1: [58,64,61,74,82,79,86], s2: [40,46,44,54,60,56,63] },
+      "30d": { sub: "30 ngày gần nhất", k1: "1.238", d1: "+16.4%", k2: "99.97%", k3: "94 ms", d3: "-18 ms", labels: ["Tuần 1","Tuần 2","Tuần 3","Tuần 4","Tuần 5"], s1: [52,66,63,79,89], s2: [36,48,45,59,68] },
+      "q": { sub: "Quý hiện tại", k1: "3.840", d1: "+24.1%", k2: "99.95%", k3: "98 ms", d3: "-25 ms", labels: ["Thg 10","Thg 11","Thg 12","Thg 1"], s1: [55,70,81,93], s2: [38,51,62,74] }
+    };
+
+    let activeFilter = "all";
+
+    function setRange(key, btn) {
+      document.querySelectorAll(".m3-seg-btn").forEach(b => {
+        b.classList.remove("active");
+        b.firstElementChild.textContent = b.firstElementChild.textContent.replace(/^✓\s*/, "");
+      });
+      btn.classList.add("active");
+      btn.firstElementChild.textContent = "✓ " + btn.firstElementChild.textContent;
+
+      const d = RANGES[key];
+      document.getElementById("chartSub").textContent = "Chuỗi dữ liệu " + d.sub;
+      document.getElementById("k1Val").textContent = d.k1;
+      document.getElementById("k1Diff").textContent = d.d1;
+      document.getElementById("k2Val").textContent = d.k2;
+      document.getElementById("k3Val").textContent = d.k3;
+      document.getElementById("k3Diff").textContent = d.d3;
+      drawChart(d);
+    }
+
+    function drawChart(d) {
+      const svg = document.getElementById("gChart");
+      const W = 600, H = 185, pL = 32, pR = 18, pT = 16, pB = 26;
+      const step = (W - pL - pR) / (d.s1.length - 1);
+      const y = v => pT + (1 - v / 100) * (H - pT - pB);
+      const pts = arr => arr.map((v, i) => [pL + i * step, y(v)]);
+      const path = p => p.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+
+      const p1 = pts(d.s1), p2 = pts(d.s2);
+      const area = `${path(p1)} L${p1[p1.length - 1][0].toFixed(1)},${H - pB} L${p1[0][0].toFixed(1)},${H - pB} Z`;
+
+      let grid = "";
+      [25, 50, 75, 100].forEach(v => {
+        const yy = y(v).toFixed(1);
+        grid += `<line x1="${pL}" y1="${yy}" x2="${W - pR}" y2="${yy}" stroke="var(--outline-subtle)"/>
+                 <text x="4" y="${Number(yy) + 4}" font-size="11" fill="var(--text-3)">${v}</text>`;
+      });
+      const dots = p1.map((c, i) => `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="4" fill="var(--surface-sheet)" stroke="var(--g-blue)" stroke-width="2.4"><title>${d.labels[i]}: ${d.s1[i]}</title></circle>`).join("");
+      const labels = d.labels.map((lb, i) => `<text x="${(pL + i * step).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--text-3)">${lb}</text>`).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--g-blue)" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="var(--g-blue)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${grid}
+        <path d="${area}" fill="url(#gArea)"/>
+        <path d="${path(p2)}" fill="none" stroke="var(--g-green)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <path d="${path(p1)}" fill="none" stroke="var(--g-blue)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}${labels}
+      `;
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const rows = ITEMS.filter(it => {
+        if (activeFilter !== "all" && it.tag !== activeFilter) return false;
+        if (q && !(it.name.toLowerCase().includes(q) || it.id.toLowerCase().includes(q) || it.group.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById("tableCount").textContent = `Hiển thị ${rows.length} / ${ITEMS.length} mục`;
+      document.getElementById("tableBody").innerHTML = rows.length ? rows.map(it => `
+        <tr>
+          <td class="mono" style="color:var(--text-3);font-weight:600">${it.id}</td>
+          <td style="font-weight:500">${it.name}</td>
+          <td style="color:var(--text-2)">${it.group}</td>
+          <td class="mono">${it.ms}</td>
+          <td>
+            <span class="kpi-chip" style="background:${it.ok ? 'var(--g-green-bg)' : 'var(--g-yellow-bg)'};color:${it.ok ? 'var(--g-green)' : 'var(--g-yellow)'}">${it.st}</span>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:22px">Không tìm thấy tài nguyên phù hợp.</td></tr>`;
+    }
+
+    function filterChip(f, btn) {
+      activeFilter = f;
+      document.querySelectorAll(".m3-chip").forEach(c => {
+        const isMatch = c.dataset.f === f;
+        c.classList.toggle("active", isMatch);
+        const raw = c.textContent.replace(/^✓\s*/, "");
+        c.textContent = isMatch ? "✓ " + raw : raw;
+      });
+      renderTable();
+      closeMobileDrawer();
+    }
+
+    function setSection(title, btn) {
+      document.getElementById("sheetTitle").textContent = title;
+      document.querySelectorAll(".m3-nav-item").forEach(n => n.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      closeMobileDrawer();
+    }
+
+    function toggleNav() {
+      const sb = document.getElementById("sidebar");
+      if (window.innerWidth <= 560) {
+        const open = !sb.classList.contains("mobile-open");
+        sb.classList.toggle("mobile-open", open);
+        document.getElementById("backdrop").classList.toggle("show", open);
+      } else {
+        sb.classList.toggle("collapsed");
+      }
+    }
+    function closeMobileDrawer() {
+      document.getElementById("sidebar").classList.remove("mobile-open");
+      document.getElementById("backdrop").classList.remove("show");
+    }
+
+    function toggleTheme() {
+      const dark = document.body.classList.toggle("dark-mode");
+      document.getElementById("themeIco").innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && document.activeElement !== document.getElementById("searchInput")) {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+    });
+
+    setRange("30d", document.querySelector(".m3-seg-btn.active"));
+    renderTable();
+  </script>
+</body>
+</html>
